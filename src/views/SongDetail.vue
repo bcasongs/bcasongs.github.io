@@ -366,18 +366,19 @@ onUnmounted(() => {
 }
 
 .lyrics-text-1 {
-  font-size: 1.125rem; /* 18px */
-  line-height: 1.6;
-}
-
-.lyrics-text-2 {
   font-size: 1.25rem; /* 20px */
   line-height: 1.6;
   font-weight: 400;
 }
 
-.lyrics-text-3 {
+.lyrics-text-2 {
   font-size: 1.375rem; /* 22px */
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.lyrics-text-3 {
+  font-size: 1.5rem; /* 24px */
   line-height: 1.6;
   font-weight: 400;
 }
