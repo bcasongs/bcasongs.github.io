@@ -15,10 +15,14 @@ body {
 
 .v-application {
   font-family: 'Roboto', sans-serif !important;
-  background:
-    radial-gradient(at 14% 10%, rgba(250, 218, 225, 0.72) 0%, transparent 55%),
-    radial-gradient(at 88% 85%, rgba(248, 222, 194, 0.72) 0%, transparent 55%),
-    linear-gradient(155deg, #fdf8f7 0%, #f4dfe4 50%, #f5e7da 100%) !important;
+  background: linear-gradient(
+    62deg,
+    #ffebc6 0%,
+    #ffdfca 24%,
+    #ffc5d1 52%,
+    #f3c2db 76%,
+    #e7bfe5 100%
+  ) !important;
 
   [class*='text-'] {
     font-family: 'Roboto', sans-serif !important;
@@ -33,24 +37,24 @@ body {
 }
 
 .app-bar-glass {
-  background: rgba(252, 244, 245, 0.45) !important;
+  background: rgba(255, 250, 251, 0.52) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(150, 120, 126, 0.14);
+  border-bottom: 1px solid rgba(136, 102, 118, 0.16);
 }
 
 .app-bar-glass--bottom {
-  background: rgba(252, 244, 245, 0.5) !important;
+  background: rgba(255, 250, 251, 0.56) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(150, 120, 126, 0.14);
+  border-top: 1px solid rgba(136, 102, 118, 0.16);
   border-bottom: none;
 }
 
 .song-card {
   height: 92px;
-  border: 1px solid rgba(150, 120, 126, 0.2);
-  box-shadow: 0 1px 3px rgba(33, 25, 27, 0.05) !important;
+  border: 1px solid rgba(136, 102, 118, 0.2);
+  box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05) !important;
   background-color: rgb(var(--v-theme-surface)) !important;
   transition: border-color 0.15s ease;
 }

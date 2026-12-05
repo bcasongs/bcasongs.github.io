@@ -8,7 +8,7 @@ export const DARK_THEME = 'bcasongsDark';
 export type ThemeName = typeof LIGHT_THEME | typeof DARK_THEME;
 
 export const THEME_META_COLORS: Record<ThemeName, string> = {
-  [LIGHT_THEME]: '#FAF4F2',
+  [LIGHT_THEME]: '#FAE4EE',
   [DARK_THEME]: '#2B2226'
 };
 
