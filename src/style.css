@@ -66,26 +66,30 @@ body {
 }
 
 .v-application.v-theme--bcasongsDark {
-  background:
-    radial-gradient(at 14% 10%, rgba(168, 72, 92, 0.28) 0%, transparent 58%),
-    radial-gradient(at 88% 85%, rgba(166, 114, 52, 0.22) 0%, transparent 58%),
-    linear-gradient(155deg, #272024 0%, #31252b 50%, #2e2522 100%) !important;
+  background: linear-gradient(
+    62deg,
+    #4c3825 0%,
+    #4c3028 24%,
+    #4c1e2c 52%,
+    #441c33 76%,
+    #3c1b3a 100%
+  ) !important;
 }
 
 .v-theme--bcasongsDark .app-bar-glass {
-  background: rgba(43, 34, 38, 0.56) !important;
-  border-bottom: 1px solid rgba(216, 199, 205, 0.14);
+  background: rgba(34, 24, 32, 0.56) !important;
+  border-bottom: 1px solid rgba(217, 182, 204, 0.14);
 }
 
 .v-theme--bcasongsDark .app-bar-glass--bottom {
-  background: rgba(43, 34, 38, 0.62) !important;
-  border-top: 1px solid rgba(216, 199, 205, 0.14);
+  background: rgba(34, 24, 32, 0.62) !important;
+  border-top: 1px solid rgba(217, 182, 204, 0.14);
   border-bottom: none;
 }
 
 .v-theme--bcasongsDark .song-card {
-  border: 1px solid rgba(216, 199, 205, 0.15);
-  box-shadow: 0 2px 6px rgba(15, 10, 12, 0.22) !important;
+  border: 1px solid rgba(217, 182, 204, 0.16);
+  box-shadow: 0 2px 6px rgba(15, 10, 14, 0.24) !important;
   background-color: rgb(var(--v-theme-surface)) !important;
 }
 

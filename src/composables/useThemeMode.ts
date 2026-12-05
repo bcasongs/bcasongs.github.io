@@ -9,7 +9,7 @@ export type ThemeName = typeof LIGHT_THEME | typeof DARK_THEME;
 
 export const THEME_META_COLORS: Record<ThemeName, string> = {
   [LIGHT_THEME]: '#FAE4EE',
-  [DARK_THEME]: '#2B2226'
+  [DARK_THEME]: '#291C26'
 };
 
 export function getSavedThemeName(): ThemeName {
