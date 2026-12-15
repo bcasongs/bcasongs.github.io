@@ -19,42 +19,7 @@
         @click:clear="clearSearch"
       ></v-text-field>
 
-      <v-btn
-        v-if="!isAuthenticating && isAuthenticated"
-        icon
-        variant="tonal"
-        color="surface-variant"
-        rounded="lg"
-        to="/playlist"
-        class="ml-2"
-        
-        density="comfortable"
-      >
-        <v-badge
-          :content="playlistCount"
-          :model-value="playlistCount > 0"
-          color="primary"
-        >
-          <v-icon icon="queue_music"></v-icon>
-        </v-badge>
-      </v-btn>
-
-      <v-btn
-        icon
-        variant="tonal"
-        color="surface-variant"
-        rounded="lg"
-        class="ml-2"
-        density="comfortable"
-        :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-        :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-        data-testid="theme-toggle-btn"
-        @click="toggleTheme"
-      >
-        <v-icon :icon="isDark ? 'light_mode' : 'dark_mode'"></v-icon>
-      </v-btn>
-
-      <UserAuth size="large" :avatar-size="32" class="ml-2" />
+      <AppBarActions />
     </v-container>
   </v-app-bar>
 
@@ -155,14 +120,12 @@ import { usePlaylist } from '../composables/usePlaylist';
 import { useSongActions } from '../composables/useSongActions';
 import { useSongs } from '../composables/useSongs';
 import { useScrollPosition, type ScrollTarget } from '../composables/useScrollPosition';
-import { useThemeMode } from '../composables/useThemeMode';
 import SongCard from '../components/SongCard.vue';
-import UserAuth from '../components/UserAuth.vue';
+import AppBarActions from '../components/AppBarActions.vue';
 
-const { isAuthenticated, isAuthenticating } = useAuth();
-const { isDark, toggleTheme } = useThemeMode();
+const { isAuthenticated } = useAuth();
 const { songs, search, loading } = useSongs();
-const { isInPlaylist, playlistCount } = usePlaylist();
+const { isInPlaylist } = usePlaylist();
 const {
   snackbar,
   snackbarText,

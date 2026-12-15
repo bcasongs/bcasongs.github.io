@@ -23,7 +23,15 @@ vi.mock('../composables/useAuth', () => ({
 
 vi.mock('../composables/usePlaylist', () => ({
   usePlaylist: vi.fn(() => ({
-    isInPlaylist: vi.fn(() => false)
+    isInPlaylist: vi.fn(() => false),
+    playlistCount: ref(2)
+  }))
+}));
+
+vi.mock('../composables/useThemeMode', () => ({
+  useThemeMode: vi.fn(() => ({
+    isDark: ref(false),
+    toggleTheme: vi.fn()
   }))
 }));
 
@@ -97,7 +105,14 @@ const mountAndWait = async () => {
   const Root = defineComponent({
     render() { return h(VLayout, null, { default: () => h(SongDetail) }) }
   })
-  const wrapper = mount(Root, { global: { plugins: [vuetify] } }).findComponent(SongDetail);
+  const wrapper = mount(Root, {
+    global: {
+      plugins: [vuetify],
+      stubs: {
+        UserAuth: true
+      }
+    }
+  }).findComponent(SongDetail);
   await flushPromises();
   return wrapper;
 };
@@ -192,7 +207,7 @@ describe('SongDetail.vue (UI Integration)', () => {
     expect(sectionChips[2].props('color')).toBe('tertiary');
   });
 
-  it('renders hero title in view mode and hides it in edit mode', async () => {
+  it('renders hero title and top-bar actions at top, then cross-fades to sticky title in edit mode', async () => {
     const isEditMode = ref(false);
     (useSongEditor as Mock).mockReturnValue({
       isEditMode,
@@ -202,10 +217,14 @@ describe('SongDetail.vue (UI Integration)', () => {
 
     const wrapper = await mountAndWait();
     expect(wrapper.find('[data-testid="song-hero-title"]').text()).toBe('Mock Song');
+    expect(wrapper.find('[data-testid="song-bar-actions"]').attributes('aria-hidden')).toBe('false');
+    expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('true');
 
     isEditMode.value = true;
     await flushPromises();
     expect(wrapper.find('[data-testid="song-hero-header"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testid="song-bar-actions"]').attributes('aria-hidden')).toBe('true');
+    expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('false');
   });
 
   it('numbers multiple verses and wraps sections in semantic section boxes', async () => {

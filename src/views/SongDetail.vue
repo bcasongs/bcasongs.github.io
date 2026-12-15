@@ -1,25 +1,42 @@
 <template>
-  <v-app-bar flat color="transparent" class="app-bar-glass px-2">
-      <v-btn
-        icon="chevron_left"
-        variant="tonal"
-        color="surface-variant"
-        @click="goBack"
-        class="mr-2"
-        density="comfortable"
-        rounded="lg"
-      >
-      </v-btn>
+  <v-app-bar
+    flat
+    color="transparent"
+    class="song-detail-bar px-2"
+    :class="showStickyTitle ? 'app-bar-glass' : 'app-bar-transparent'"
+  >
+    <v-btn
+      icon="chevron_left"
+      variant="tonal"
+      color="surface-variant"
+      @click="goBack"
+      class="mr-2"
+      density="comfortable"
+      rounded="lg"
+    >
+    </v-btn>
 
-      <v-app-bar-title
+    <div class="bar-crossfade-slot flex-grow-1">
+      <div
+        data-testid="song-bar-actions"
+        class="bar-crossfade-layer bar-crossfade-actions d-flex align-center justify-end"
+        :class="{ 'bar-crossfade-actions--hidden': showStickyTitle }"
+        :aria-hidden="showStickyTitle"
+      >
+        <AppBarActions />
+      </div>
+
+      <div
         data-testid="sticky-song-title"
-        class="text-h7 font-weight-regular text-truncate ml-0 pl-0 sticky-bar-title"
-        :class="{ 'sticky-bar-title--hidden': !showStickyTitle }"
+        class="bar-crossfade-layer bar-crossfade-title d-flex align-center"
+        :class="{ 'bar-crossfade-title--hidden': !showStickyTitle }"
         :aria-hidden="!showStickyTitle"
       >
-        {{ song?.title }}
-      </v-app-bar-title>
-
+        <span class="text-subtitle-1 font-weight-medium text-truncate w-100">
+          {{ song?.title }}
+        </span>
+      </div>
+    </div>
   </v-app-bar>
 
   <v-app-bar location="bottom" flat color="transparent" class="app-bar-glass--bottom px-2">
@@ -116,14 +133,14 @@
   </v-row>
 
   <div v-else-if="song">
-    <div class="song-content px-3 pt-4 pb-8">
+    <div class="song-content px-3 pt-1 pb-8">
       <header
         v-if="!isEditMode"
         ref="heroHeaderRef"
         data-testid="song-hero-header"
-        class="song-hero-header pb-3 mb-5"
+        class="px-1 pt-1 pb-3 mb-2"
       >
-        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-semibold text-on-surface">
+        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-medium text-on-surface">
           {{ song.title }}
         </h1>
       </header>
@@ -329,6 +346,7 @@ import { useWakeLock } from '../composables/useWakeLock';
 import type { Song } from '../services/SongsRepository';
 import LyricsService, { type ParagraphType } from '../services/LyricsService';
 import SongMetaBadges from '../components/SongMetaBadges.vue';
+import AppBarActions from '../components/AppBarActions.vue';
 import { formatMusicalKey } from '../utils/musicKey';
 
 const SECTION_COLORS: Record<ParagraphType, string> = {
@@ -413,29 +431,46 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.song-detail-bar {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bar-crossfade-slot {
+  position: relative;
+  min-width: 0;
+  height: 44px;
+}
+
+.bar-crossfade-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bar-crossfade-actions--hidden {
+  opacity: 0;
+  transform: translateY(-5px);
+  pointer-events: none;
+}
+
+.bar-crossfade-title {
+  pointer-events: none;
+}
+
+.bar-crossfade-title--hidden {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
 .song-content {
   max-width: 720px;
   margin: 0 auto;
-}
-
-.song-hero-header {
-  border-bottom: 1px solid rgba(var(--v-theme-primary), 0.16);
 }
 
 .song-hero-title {
   font-size: clamp(1.4rem, 4.5vw, 1.75rem);
   line-height: 1.3;
   letter-spacing: -0.01em;
-}
-
-.sticky-bar-title {
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.sticky-bar-title--hidden {
-  opacity: 0;
-  transform: translateY(4px);
-  pointer-events: none;
 }
 
 .section-badge {
