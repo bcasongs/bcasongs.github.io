@@ -18,6 +18,7 @@ export interface SongSearchIndex {
   id: string
   normalizedTitle: string
   normalizedContent: string
+  normalizedBookNumber: string
 }
 
 export const removeDiacritics = (str: string): string =>
@@ -33,6 +34,9 @@ const _searchIndex = computed<SongSearchIndex[]>(() =>
     id: song.id,
     normalizedTitle: removeDiacritics((song.title || '').toLowerCase()),
     normalizedContent: removeDiacritics((song.content || '').toLowerCase()),
+    normalizedBookNumber: song.bookNumber != null
+      ? removeDiacritics(String(song.bookNumber).trim().toLowerCase())
+      : '',
   }))
 );
 

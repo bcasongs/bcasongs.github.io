@@ -3,7 +3,9 @@ import { useSongs } from './useSongs';
 import SongsRepository from '../services/SongsRepository';
 
 const { mockSongsData, removeDiacritics } = vi.hoisted(() => ({
-  mockSongsData: { value: [] as { id: string; title: string | null; content?: string | null }[] },
+  mockSongsData: {
+    value: [] as { id: string; title: string | null; content?: string | null; bookNumber?: string | number | null }[]
+  },
   removeDiacritics: (str: string): string => str.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
 }));
 
@@ -17,6 +19,9 @@ vi.mock('../services/SongsRepository', () => ({
           id: song.id,
           normalizedTitle: removeDiacritics((song.title || '').toLowerCase()),
           normalizedContent: removeDiacritics((song.content || '').toLowerCase()),
+          normalizedBookNumber: song.bookNumber != null
+            ? removeDiacritics(String(song.bookNumber).trim().toLowerCase())
+            : '',
         }));
       }
     },
@@ -146,5 +151,67 @@ describe('useSongs', () => {
     const { loading } = useSongs();
 
     expect(loading.value).toBe(true);
+  });
+
+  it('filters songs by bookNumber with or without leading #', () => {
+    mockSongsData.value = [
+      { id: '1', title: 'Alpha', content: 'Lyrics', bookNumber: 142 },
+      { id: '2', title: 'Beta', content: 'Lyrics', bookNumber: 87 },
+      { id: '3', title: 'Gamma', content: 'Lyrics', bookNumber: null }
+    ];
+
+    const { songs, search } = useSongs();
+    search.value = '142';
+    expect(songs.value.map(s => s.id)).toEqual(['1']);
+
+    search.value = '#87';
+    expect(songs.value.map(s => s.id)).toEqual(['2']);
+  });
+
+  it('prioritizes exact bookNumber match, then numeric prefix matches, then text matches without duplicates', () => {
+    mockSongsData.value = [
+      { id: 'text-match', title: 'Psalm 5', content: 'Praise', bookNumber: 15 },
+      { id: 'prefix-59', title: 'Alpha Song', content: 'Lyrics', bookNumber: 59 },
+      { id: 'mid-25', title: 'Beta Song', content: 'Lyrics', bookNumber: 25 },
+      { id: 'prefix-50', title: 'Gamma Song', content: 'Lyrics', bookNumber: 50 },
+      { id: 'exact-5', title: 'Zeta Song 5', content: 'Lyrics 5', bookNumber: 5 },
+      { id: 'no-num', title: 'No Number', content: 'Lyrics' }
+    ];
+
+    const { songs, search } = useSongs();
+    search.value = '5';
+
+    expect(songs.value.map(s => s.id)).toEqual([
+      'exact-5',
+      'prefix-50',
+      'prefix-59',
+      'text-match'
+    ]);
+  });
+
+  it('trims search whitespace and returns all songs for whitespace-only queries', () => {
+    mockSongsData.value = [
+      { id: '1', title: 'Alpha', content: 'Lyrics', bookNumber: 12 },
+      { id: '2', title: 'Beta', content: 'Lyrics', bookNumber: 34 }
+    ];
+
+    const { songs, search } = useSongs();
+    search.value = '   ';
+    expect(songs.value).toHaveLength(2);
+
+    search.value = '  #12  ';
+    expect(songs.value.map(s => s.id)).toEqual(['1']);
+  });
+
+  it('does not match all numbered songs when searching a lone #', () => {
+    mockSongsData.value = [
+      { id: '1', title: 'Alpha', content: 'Lyrics', bookNumber: 12 },
+      { id: '2', title: 'Beta #tag', content: 'Lyrics', bookNumber: 34 }
+    ];
+
+    const { songs, search } = useSongs();
+    search.value = '#';
+
+    expect(songs.value.map(s => s.id)).toEqual(['2']);
   });
 });
