@@ -191,4 +191,42 @@ describe('SongDetail.vue (UI Integration)', () => {
     expect(sectionChips[2].text()).toBe('Coda');
     expect(sectionChips[2].props('color')).toBe('tertiary');
   });
+
+  it('renders hero title in view mode and hides it in edit mode', async () => {
+    const isEditMode = ref(false);
+    (useSongEditor as Mock).mockReturnValue({
+      isEditMode,
+      paragraphs: ref([]),
+      initializeEditor: vi.fn()
+    });
+
+    const wrapper = await mountAndWait();
+    expect(wrapper.find('[data-testid="song-hero-title"]').text()).toBe('Mock Song');
+
+    isEditMode.value = true;
+    await flushPromises();
+    expect(wrapper.find('[data-testid="song-hero-header"]').exists()).toBe(false);
+  });
+
+  it('numbers multiple verses and wraps sections in semantic section boxes', async () => {
+    (useSongEditor as Mock).mockReturnValue({
+      isEditMode: ref(false),
+      paragraphs: ref([
+        { id: 'p1', type: 'verse', lines: [{ text: 'V1', isSpacer: false }] },
+        { id: 'p2', type: 'chorus', lines: [{ text: 'C', isSpacer: false }] },
+        { id: 'p3', type: 'verse', lines: [{ text: 'V2', isSpacer: false }] },
+        { id: 'p4', type: 'coda', lines: [{ text: 'End', isSpacer: false }] }
+      ]),
+      initializeEditor: vi.fn()
+    });
+
+    const wrapper = await mountAndWait();
+    const sectionChips = wrapper.findAllComponents({ name: 'VChip' })
+      .filter(c => c.attributes('data-testid') === 'section-chip');
+
+    expect(sectionChips.map(c => c.text())).toEqual(['Verse 1', 'Chorus', 'Verse 2', 'Coda']);
+    expect(wrapper.findAll('[data-testid="section-box-verse"]')).toHaveLength(2);
+    expect(wrapper.findAll('[data-testid="section-box-chorus"]')).toHaveLength(1);
+    expect(wrapper.findAll('[data-testid="section-box-coda"]')).toHaveLength(1);
+  });
 });

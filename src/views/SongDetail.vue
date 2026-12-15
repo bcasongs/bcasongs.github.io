@@ -11,7 +11,12 @@
       >
       </v-btn>
 
-      <v-app-bar-title class="text-h7 font-weight-regular text-truncate ml-0 pl-0">
+      <v-app-bar-title
+        data-testid="sticky-song-title"
+        class="text-h7 font-weight-regular text-truncate ml-0 pl-0 sticky-bar-title"
+        :class="{ 'sticky-bar-title--hidden': !showStickyTitle }"
+        :aria-hidden="!showStickyTitle"
+      >
         {{ song?.title }}
       </v-app-bar-title>
 
@@ -111,7 +116,18 @@
   </v-row>
 
   <div v-else-if="song">
-    <div class="song-content px-3 py-4">
+    <div class="song-content px-3 pt-4 pb-8">
+      <header
+        v-if="!isEditMode"
+        ref="heroHeaderRef"
+        data-testid="song-hero-header"
+        class="song-hero-header pb-3 mb-5"
+      >
+        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-semibold text-on-surface">
+          {{ song.title }}
+        </h1>
+      </header>
+
       <v-text-field
         v-if="isEditMode"
         v-model="editTitle"
@@ -124,8 +140,16 @@
       <div
         v-for="(paragraph, pIndex) in paragraphs"
         :key="paragraph.id"
-        class="mb-6"
-        :class="{ 'chorus-paragraph': !isEditMode && paragraph.type === 'chorus' }"
+        :data-testid="!isEditMode ? `section-box-${paragraph.type || 'verse'}` : undefined"
+        :class="
+          isEditMode
+            ? 'mb-6'
+            : [
+                'lyrics-section mb-4',
+                paragraph.type === 'chorus' ? 'lyrics-section--chorus' : '',
+                paragraph.type === 'coda' ? 'lyrics-section--coda' : ''
+              ]
+        "
       >
         <div class="mb-2 d-flex align-center">
           <template v-if="isEditMode">
@@ -183,12 +207,12 @@
             <v-chip
               data-testid="section-chip"
               size="small"
-              :color="getSectionMeta(paragraph.type).color"
+              :color="getSectionColor(paragraph.type)"
               variant="tonal"
               label
               class="section-badge text-uppercase font-weight-semibold"
             >
-              {{ getSectionMeta(paragraph.type).label }}
+              {{ sectionLabels[pIndex] }}
             </v-chip>
           </template>
         </div>
@@ -290,7 +314,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, nextTick } from 'vue';
+import { ref, computed, watch, onUnmounted, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 
 import { usePlaylist } from '../composables/usePlaylist';
@@ -301,25 +325,27 @@ import { useKeyManager } from '../composables/useKeyManager';
 import { useSongActions } from '../composables/useSongActions';
 import { useCurrentSong } from '../composables/useCurrentSong';
 import { useAppNavigation } from '../composables/useAppNavigation';
+import { useWakeLock } from '../composables/useWakeLock';
 import type { Song } from '../services/SongsRepository';
-import type { ParagraphType } from '../services/LyricsService';
+import LyricsService, { type ParagraphType } from '../services/LyricsService';
 import SongMetaBadges from '../components/SongMetaBadges.vue';
 import { formatMusicalKey } from '../utils/musicKey';
 
-const SECTION_META: Record<ParagraphType, { label: string; color: string }> = {
-  verse: { label: 'Verse', color: 'surface-variant' },
-  chorus: { label: 'Chorus', color: 'primary' },
-  coda: { label: 'Coda', color: 'tertiary' }
+const SECTION_COLORS: Record<ParagraphType, string> = {
+  verse: 'surface-variant',
+  chorus: 'primary',
+  coda: 'tertiary'
 };
 
-const getSectionMeta = (type: ParagraphType | undefined) =>
-  (type && SECTION_META[type]) || SECTION_META.verse;
+const getSectionColor = (type: ParagraphType | undefined): string =>
+  (type && SECTION_COLORS[type]) || SECTION_COLORS.verse;
 
 const route = useRoute();
 const { isInPlaylist } = usePlaylist();
 const { isAuthenticated } = useAuth();
 const { fontSizeClass, cycleFontSize } = useSongSettings();
 const { goBack } = useAppNavigation();
+useWakeLock();
 
 const { snackbar, snackbarText, handleTogglePlaylist, handleShare } = useSongActions();
 const songId = route.params.id as string;
@@ -328,6 +354,36 @@ const { isEditMode, isSaving, editTitle, paragraphs, initializeEditor, addParagr
 const { keyDialog, selectedRoot, selectedAccidental, selectedQuality, openKeyDialog, saveKeyChange } = useKeyManager(song, snackbarText, snackbar);
 
 const songInPlaylist = computed(() => (song.value && song.value.id) ? isInPlaylist(song.value.id) : false);
+const sectionLabels = computed(() => LyricsService.getSectionLabels(paragraphs.value));
+
+const heroHeaderRef = ref<HTMLElement | null>(null);
+const isTitleScrolledPast = ref(false);
+const showStickyTitle = computed(() => isEditMode.value || isTitleScrolledPast.value);
+let headerObserver: IntersectionObserver | null = null;
+
+const disconnectHeaderObserver = () => {
+  if (headerObserver) {
+    headerObserver.disconnect();
+    headerObserver = null;
+  }
+};
+
+watch(heroHeaderRef, (el) => {
+  disconnectHeaderObserver();
+  isTitleScrolledPast.value = false;
+  if (!el || typeof IntersectionObserver === 'undefined') return;
+
+  headerObserver = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      if (entry) {
+        isTitleScrolledPast.value = !entry.isIntersecting;
+      }
+    },
+    { rootMargin: '-64px 0px 0px 0px', threshold: 0 }
+  );
+  headerObserver.observe(el);
+});
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const textareaRefs = new Map<string, any>();
@@ -351,18 +407,39 @@ const onAddParagraph = (index: number, position: 'above' | 'below') => {
 };
 
 onUnmounted(() => {
-    isEditMode.value = false;
+  disconnectHeaderObserver();
+  isEditMode.value = false;
 });
 </script>
 
 <style scoped>
-.section-badge {
-  letter-spacing: 0.06em;
+.song-content {
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-.chorus-paragraph {
-  border-left: 3px solid rgba(var(--v-theme-primary), 0.35);
-  padding-left: 12px;
+.song-hero-header {
+  border-bottom: 1px solid rgba(var(--v-theme-primary), 0.16);
+}
+
+.song-hero-title {
+  font-size: clamp(1.4rem, 4.5vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.sticky-bar-title {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sticky-bar-title--hidden {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+}
+
+.section-badge {
+  letter-spacing: 0.06em;
 }
 
 .lyrics-text-1 {
@@ -387,5 +464,4 @@ onUnmounted(() => {
   white-space: pre-wrap; /* Preserve spaces in lyrics */
   line-height: 1.5;
 }
-
 </style>

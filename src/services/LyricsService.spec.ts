@@ -194,4 +194,34 @@ describe('LyricsService', () => {
       expect(result).toBe(content);
     });
   });
+
+  describe('getSectionLabels', () => {
+    it('numbers verses sequentially when there are multiple verses', () => {
+      const labels = LyricsService.getSectionLabels([
+        { type: 'verse' },
+        { type: 'chorus' },
+        { type: 'verse' },
+        { type: 'chorus' },
+        { type: 'verse' },
+        { type: 'coda' }
+      ]);
+
+      expect(labels).toEqual(['Verse 1', 'Chorus', 'Verse 2', 'Chorus', 'Verse 3', 'Coda']);
+    });
+
+    it('uses plain "Verse" when there is only one verse', () => {
+      const labels = LyricsService.getSectionLabels([
+        { type: 'verse' },
+        { type: 'chorus' },
+        { type: 'coda' }
+      ]);
+
+      expect(labels).toEqual(['Verse', 'Chorus', 'Coda']);
+    });
+
+    it('defaults undefined paragraph type to verse', () => {
+      const labels = LyricsService.getSectionLabels([{}, {}]);
+      expect(labels).toEqual(['Verse 1', 'Verse 2']);
+    });
+  });
 });

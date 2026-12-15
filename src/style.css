@@ -99,6 +99,48 @@ body {
   }
 }
 
+.lyrics-section {
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(35, 24, 32, 0.03);
+}
+
+.lyrics-section--chorus {
+  background: rgba(255, 250, 253, 0.62);
+  border-color: rgba(94, 63, 83, 0.18);
+  border-left: 3.5px solid rgba(94, 63, 83, 0.55);
+  box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05);
+}
+
+.lyrics-section--coda {
+  background: rgba(255, 250, 245, 0.56);
+  border-color: rgba(164, 90, 42, 0.2);
+  border-left: 3.5px solid rgba(164, 90, 42, 0.55);
+  box-shadow: 0 1px 2px rgba(35, 24, 32, 0.04);
+}
+
+.v-theme--bcasongsDark .lyrics-section {
+  background: rgba(49, 37, 46, 0.46);
+  border: 1px solid rgba(217, 182, 204, 0.14);
+  box-shadow: none;
+}
+
+.v-theme--bcasongsDark .lyrics-section--chorus {
+  background: rgba(65, 45, 60, 0.62);
+  border-color: rgba(217, 182, 204, 0.22);
+  border-left: 3.5px solid rgba(217, 182, 204, 0.62);
+  box-shadow: 0 2px 6px rgba(15, 10, 14, 0.18);
+}
+
+.v-theme--bcasongsDark .lyrics-section--coda {
+  background: rgba(62, 45, 38, 0.56);
+  border-color: rgba(232, 180, 134, 0.22);
+  border-left: 3.5px solid rgba(232, 180, 134, 0.6);
+  box-shadow: none;
+}
+
 #app {
   /* max-width: 1280px; <-- Removed constraint */
   margin: 0;

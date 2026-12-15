@@ -121,5 +121,19 @@ export default {
 
       return content;
     }).join("\n\n");
+  },
+
+  // Compute display labels for song sections, numbering verses (Verse 1, Verse 2, ...) when there are multiple verses
+  getSectionLabels(paragraphs: Array<{ type?: ParagraphType }>): string[] {
+    const verseCount = paragraphs.filter(p => (p.type || 'verse') === 'verse').length;
+    let verseIndex = 0;
+
+    return paragraphs.map(p => {
+      const type = p.type || 'verse';
+      if (type === 'chorus') return 'Chorus';
+      if (type === 'coda') return 'Coda';
+      verseIndex += 1;
+      return verseCount > 1 ? `Verse ${verseIndex}` : 'Verse';
+    });
   }
 };
