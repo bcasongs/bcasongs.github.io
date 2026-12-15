@@ -16,15 +16,14 @@ interface MountWithLayoutOptions {
 export function mountWithLayout(component: Component, options: MountWithLayoutOptions = {}) {
   const RootComponent = defineComponent({
     render() {
+      const childProps: Record<string, unknown> = { ...options.props }
+      if (options.props?.['onUpdate:modelValue']) {
+        childProps.onUpdateModelValue = (val: unknown) => {
+          (options.props!['onUpdate:modelValue'] as (val: unknown) => void)(val)
+        }
+      }
       return h(VLayout, null, {
-        default: () => h(component as Component, {
-          ...options.props,
-          onUpdateModelValue: (val: unknown) => {
-             if (options.props?.['onUpdate:modelValue']) {
-               (options.props['onUpdate:modelValue'] as (val: unknown) => void)(val)
-             }
-          }
-        })
+        default: () => h(component as Component, childProps)
       })
     }
   })

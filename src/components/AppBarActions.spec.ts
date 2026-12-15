@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { ref } from 'vue';
 import AppBarActions from './AppBarActions.vue';
-import { vuetify } from '../vitest-setup';
 
 const mockIsAuthenticated = ref(true);
 const mockIsAuthenticating = ref(false);
@@ -43,7 +42,6 @@ describe('AppBarActions.vue', () => {
     mount(AppBarActions, {
       props,
       global: {
-        plugins: [vuetify],
         stubs: {
           UserAuth: true
         }

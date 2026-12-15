@@ -2,7 +2,7 @@
   <div class="d-flex align-center">
     <div v-if="user" class="d-flex align-center">
       <v-menu min-width="200px" rounded>
-        <template v-slot:activator="{ props }">
+        <template #activator="{ props }">
           <v-btn
             v-bind="props"
             variant="tonal"
@@ -29,7 +29,7 @@
                 {{ user.email }}
               </p>
               <v-divider class="my-3"></v-divider>
-              <v-btn rounded variant="text" @click="handleSignOut" data-testid="logout-btn">
+              <v-btn rounded variant="text" data-testid="logout-btn" @click="handleSignOut">
                 Logout
               </v-btn>
             </div>
@@ -45,10 +45,10 @@
         color="surface-variant"
         :size="size"
         rounded="lg"
-        @click="handleLogin"
         title="Login with Google"
         density="comfortable"
         style="width: 40px; height: 40px; min-width: 40px;"
+        @click="handleLogin"
       >
         <v-icon icon="account_circle"></v-icon>
       </v-btn>
@@ -56,7 +56,7 @@
     
     <v-snackbar v-model="snackbar" :timeout="3000" color="error" data-testid="snackbar">
       {{ errorMsg }}
-      <template v-slot:actions>
+      <template #actions>
         <v-btn color="white" variant="text" @click="snackbar = false">Close</v-btn>
       </template>
     </v-snackbar>

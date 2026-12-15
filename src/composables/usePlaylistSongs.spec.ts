@@ -106,6 +106,7 @@ describe('usePlaylistSongs', () => {
   });
 
   it('should handle errors without leaving loading stuck at true', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     mockGetSong.mockRejectedValue(new Error('Firestore error'));
     playlistRef.value = ['song1'];
 
@@ -114,6 +115,8 @@ describe('usePlaylistSongs', () => {
     await vi.waitFor(() => {
       expect(loading.value).toBe(false);
     });
+    expect(consoleSpy).toHaveBeenCalled();
+    consoleSpy.mockRestore();
   });
 
   it('should discard stale responses on rapid playlist changes', async () => {

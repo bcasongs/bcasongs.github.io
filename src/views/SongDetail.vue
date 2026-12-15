@@ -9,10 +9,10 @@
       icon="chevron_left"
       variant="tonal"
       color="surface-variant"
-      @click="goBack"
       class="mr-2"
       density="comfortable"
       rounded="lg"
+      @click="goBack"
     >
     </v-btn>
 
@@ -50,7 +50,6 @@
     <v-btn
       variant="tonal"
       color="surface-variant"
-      @click="cycleFontSize"
       title="Change Font Size"
       class="ml-2"
       density="comfortable"
@@ -59,6 +58,7 @@
       :disabled="isEditMode"
       data-testid="font-size-btn"
       icon="format_size"
+      @click="cycleFontSize"
     >
       
     </v-btn>
@@ -66,7 +66,6 @@
     <v-btn
       variant="tonal"
       color="surface-variant"
-      @click="handleShare(song)"
       title="Share Song"
       class="ml-2"
       density="comfortable"
@@ -74,6 +73,7 @@
       :ripple="false"
       :disabled="isEditMode"
       icon="share"
+      @click="handleShare(song)"
     >
     </v-btn>
 
@@ -82,7 +82,6 @@
       data-testid="key-btn"
       variant="tonal"
       color="surface-variant"
-      @click="openKeyDialog"
       title="Change Key"
       class="ml-2 font-weight-bold text-none"
       density="comfortable"
@@ -90,6 +89,7 @@
       :ripple="false"
       :disabled="isEditMode"
       icon="music_note"
+      @click="openKeyDialog"
     >
     </v-btn>
 
@@ -98,7 +98,6 @@
       data-testid="edit-btn"
       variant="tonal"
       :color="isEditMode ? 'primary' : 'surface-variant'"
-      @click="toggleEditMode"
       :disabled="isSaving"
       :loading="isSaving"
       title="Edit Mode"
@@ -107,6 +106,7 @@
       rounded="lg"
       :ripple="false"
       :icon="isEditMode ? 'check' : 'edit'"
+      @click="toggleEditMode"
     >
     </v-btn>
 
@@ -114,7 +114,6 @@
       v-if="isAuthenticated"
       variant="tonal"
       :color="songInPlaylist ? 'primary' : 'surface-variant'"
-      @click="song?.id && handleTogglePlaylist(song.id)"
       class="ml-2"
       title="Toggle Playlist"
       density="comfortable"
@@ -122,6 +121,7 @@
       :ripple="false"
       :disabled="isEditMode"
       :icon="songInPlaylist ? 'playlist_remove' : 'playlist_add'"
+      @click="song?.id && handleTogglePlaylist(song.id)"
     >
     </v-btn>
   </v-app-bar>
@@ -196,16 +196,16 @@
               <v-btn
                 size="small"
                 title="Add Above"
-                @click="onAddParagraph(pIndex, 'above')"
                 data-testid="add-above-btn"
+                @click="onAddParagraph(pIndex, 'above')"
               >
                 <v-icon icon="add_row_above"></v-icon>
               </v-btn>
               <v-btn
                 size="small"
                 title="Add Below"
-                @click="onAddParagraph(pIndex, 'below')"
                 data-testid="add-below-btn"
+                @click="onAddParagraph(pIndex, 'below')"
               >
                 <v-icon icon="add_row_below"></v-icon>
               </v-btn>
@@ -213,8 +213,8 @@
                 size="small"
                 title="Delete Paragraph"
                 :disabled="paragraphs.length <= 1"
-                @click="removeParagraph(pIndex)"
                 data-testid="delete-paragraph-btn"
+                @click="removeParagraph(pIndex)"
               >
                 <v-icon icon="delete"></v-icon>
               </v-btn>
@@ -236,8 +236,8 @@
 
         <v-textarea
           v-if="isEditMode"
-          v-model="paragraph.editText"
           :ref="el => setTextareaRef(el, paragraph.id)"
+          v-model="paragraph.editText"
           auto-grow
           hide-details
           rows="2"
@@ -266,7 +266,7 @@
 
   <v-snackbar v-model="snackbar" :timeout="2000" color="inverse-surface">
     {{ snackbarText }}
-    <template v-slot:actions>
+    <template #actions>
       <v-btn color="inverse-primary" variant="text" @click="snackbar = false">Close</v-btn>
     </template>
   </v-snackbar>
@@ -322,8 +322,8 @@
         </v-row>
       </v-card-text>
       <v-card-actions class="justify-space-between px-2 pb-2">
-        <v-btn data-testid="key-cancel-btn" variant="text" @click="keyDialog = false" rounded="lg">Cancel</v-btn>
-        <v-btn data-testid="key-save-btn" color="primary" variant="flat" @click="saveKeyChange" rounded="lg">Change</v-btn>
+        <v-btn data-testid="key-cancel-btn" variant="text" rounded="lg" @click="keyDialog = false">Cancel</v-btn>
+        <v-btn data-testid="key-save-btn" color="primary" variant="flat" rounded="lg" @click="saveKeyChange">Change</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

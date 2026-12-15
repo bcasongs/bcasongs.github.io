@@ -39,7 +39,7 @@
         data-testid="song-virtual-scroll"
         @scroll.passive="handleScroll"
       >
-        <template v-slot:default="{ item }">
+        <template #default="{ item }">
           <SongCard
             :song="item"
             :is-in-playlist="isInPlaylist(item.id)"
@@ -104,7 +104,7 @@
 
     <v-snackbar v-model="snackbar" :timeout="2000" color="inverse-surface">
       {{ snackbarText }}
-      <template v-slot:actions>
+      <template #actions>
         <v-btn color="inverse-primary" variant="text" @click="snackbar = false">Close</v-btn>
       </template>
     </v-snackbar>

@@ -3,14 +3,14 @@ import SongsRepository from './SongsRepository';
 
 const mockGetDocs = vi.fn();
 const mockGetDoc = vi.fn();
-const mockQuery = vi.fn((...args: any[]) => ({ _type: 'mock-query', args }));
-const mockOrderBy = vi.fn((...args: any[]) => ({ _type: 'mock-orderBy', args }));
-const mockLimit = vi.fn((...args: any[]) => ({ _type: 'mock-limit', args }));
-const mockStartAfter = vi.fn((...args: any[]) => ({ _type: 'mock-startAfter', args }));
+const mockQuery = vi.fn((...args: unknown[]) => ({ _type: 'mock-query', args }));
+const mockOrderBy = vi.fn((...args: unknown[]) => ({ _type: 'mock-orderBy', args }));
+const mockLimit = vi.fn((...args: unknown[]) => ({ _type: 'mock-limit', args }));
+const mockStartAfter = vi.fn((...args: unknown[]) => ({ _type: 'mock-startAfter', args }));
 const mockAddDoc = vi.fn();
 const mockUpdateDoc = vi.fn();
 const mockDeleteDoc = vi.fn();
-const mockCollection = vi.fn(() => ({ _type: 'mock-collection-ref' }));
+const mockCollection = vi.fn((..._args: unknown[]) => ({ _type: 'mock-collection-ref' }));
 const mockDoc = vi.fn((_db: unknown, coll: string, id: string) => ({ _path: `${coll}/${id}` }));
 
 vi.mock('../firebaseConfig', () => ({
@@ -18,17 +18,17 @@ vi.mock('../firebaseConfig', () => ({
 }));
 
 vi.mock('firebase/firestore', () => ({
-  collection: (...args: unknown[]) => (mockCollection as any)(...args),
-  getDocs: (...args: unknown[]) => (mockGetDocs as any)(...args),
-  getDoc: (...args: unknown[]) => (mockGetDoc as any)(...args),
-  query: (...args: unknown[]) => (mockQuery as any)(...args),
-  orderBy: (...args: unknown[]) => (mockOrderBy as any)(...args),
-  limit: (...args: unknown[]) => (mockLimit as any)(...args),
-  startAfter: (...args: unknown[]) => (mockStartAfter as any)(...args),
-  addDoc: (...args: unknown[]) => (mockAddDoc as any)(...args),
-  updateDoc: (...args: unknown[]) => (mockUpdateDoc as any)(...args),
-  deleteDoc: (...args: unknown[]) => (mockDeleteDoc as any)(...args),
-  doc: (...args: unknown[]) => (mockDoc as any)(...args),
+  collection: (...args: unknown[]) => mockCollection(...args),
+  getDocs: (...args: unknown[]) => mockGetDocs(...args),
+  getDoc: (...args: unknown[]) => mockGetDoc(...args),
+  query: (...args: unknown[]) => mockQuery(...args),
+  orderBy: (...args: unknown[]) => mockOrderBy(...args),
+  limit: (...args: unknown[]) => mockLimit(...args),
+  startAfter: (...args: unknown[]) => mockStartAfter(...args),
+  addDoc: (...args: unknown[]) => mockAddDoc(...args),
+  updateDoc: (...args: unknown[]) => mockUpdateDoc(...args),
+  deleteDoc: (...args: unknown[]) => mockDeleteDoc(...args),
+  doc: (...args: [unknown, string, string]) => mockDoc(...args),
   serverTimestamp: () => 'timestamp'
 }));
 
@@ -121,12 +121,15 @@ describe('SongsRepository', () => {
     });
 
     it('should handle errors', async () => {
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       mockGetDocs.mockRejectedValueOnce(new Error('Network error'));
 
       await SongsRepository.initialize();
 
       expect(SongsRepository.error.value).toBe('Network error');
       expect(SongsRepository.loading.value).toBe(false);
+      expect(consoleSpy).toHaveBeenCalled();
+      consoleSpy.mockRestore();
     });
   });
 
@@ -224,10 +227,13 @@ describe('SongsRepository', () => {
     });
 
     it('addSong should not mutate local cache if Firestore addDoc fails', async () => {
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       mockAddDoc.mockRejectedValueOnce(new Error('Permission denied'));
 
       await expect(SongsRepository.addSong('Failed Song', 'Lyrics')).rejects.toThrow('Permission denied');
       expect(SongsRepository.songs.value).toHaveLength(0);
+      expect(consoleSpy).toHaveBeenCalled();
+      consoleSpy.mockRestore();
     });
 
     it('save should update content and title for the correct document', async () => {
@@ -287,6 +293,7 @@ describe('SongsRepository', () => {
     });
 
     it('deleteSong should keep song in local cache if Firestore delete fails', async () => {
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       mockGetDocs.mockResolvedValueOnce({
         docs: makeDocs([
           { id: '123', title: 'Song To Delete', content: 'Lyrics A' }
@@ -298,6 +305,8 @@ describe('SongsRepository', () => {
       await expect(SongsRepository.deleteSong('123')).rejects.toThrow('Permission denied');
       expect(SongsRepository.songs.value).toHaveLength(1);
       expect(SongsRepository.songs.value[0].id).toBe('123');
+      expect(consoleSpy).toHaveBeenCalled();
+      consoleSpy.mockRestore();
     });
   });
 });

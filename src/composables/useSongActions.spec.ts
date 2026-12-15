@@ -75,6 +75,7 @@ describe('useSongActions', () => {
   });
 
   it('shows error snackbar and keeps dialog open on permission-denied failure', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const err = Object.assign(new Error('Missing permissions'), { code: 'permission-denied' });
     vi.mocked(SongsRepository.deleteSong).mockRejectedValueOnce(err);
 
@@ -88,5 +89,7 @@ describe('useSongActions', () => {
     expect(snackbar.value).toBe(true);
     expect(snackbarText.value).toBe('Error deleting song: Permission Denied');
     expect(mockRemoveFromPlaylist).not.toHaveBeenCalled();
+    expect(consoleSpy).toHaveBeenCalled();
+    consoleSpy.mockRestore();
   });
 });

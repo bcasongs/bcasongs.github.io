@@ -1,9 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { mount, flushPromises } from '@vue/test-utils';
+import { flushPromises } from '@vue/test-utils';
 import { mountWithLayout } from '../test-utils';
 import { ref } from 'vue';
 import SongList from './SongList.vue';
-import { vuetify } from '../vitest-setup';
 import { useSongs } from '../composables/useSongs';
 import type { Mock } from 'vitest';
 import type { Ref } from 'vue';
@@ -90,7 +89,6 @@ describe('SongList.vue', () => {
     const mountComponent = () => {
         return mountWithLayout(SongList, {
             global: {
-                plugins: [vuetify],
                 stubs: {
                     SongCard: true,
                     UserAuth: true,

@@ -2,14 +2,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { ref, defineComponent, h } from 'vue';
 import SongDetail from './SongDetail.vue';
-import { useAuth } from '../composables/useAuth';
-import { usePlaylist } from '../composables/usePlaylist';
-import { useSongSettings } from '../composables/useSongSettings';
 import { useSongEditor } from '../composables/useSongEditor';
 import { useKeyManager } from '../composables/useKeyManager';
 import { useSongActions } from '../composables/useSongActions';
 import { VLayout } from 'vuetify/components';
-import { vuetify } from '../vitest-setup';
 import type { Mock } from 'vitest';
 
 // --- Mocks ---
@@ -107,7 +103,6 @@ const mountAndWait = async () => {
   })
   const wrapper = mount(Root, {
     global: {
-      plugins: [vuetify],
       stubs: {
         UserAuth: true
       }
@@ -175,7 +170,7 @@ describe('SongDetail.vue (UI Integration)', () => {
       handleShare: vi.fn()
     });
 
-    const wrapper = await mountAndWait();
+    await mountAndWait();
     expect(document.body.innerHTML).not.toContain('Test Message');
 
     snackbar.value = true;

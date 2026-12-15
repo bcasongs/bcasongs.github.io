@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { defineComponent, h } from 'vue';
-import { mount } from '@vue/test-utils';
+import { mount, config } from '@vue/test-utils';
 import { createVuetify } from 'vuetify';
 import {
   useThemeMode,
@@ -42,7 +42,13 @@ describe('useThemeMode', () => {
       }
     });
 
-    mount(Host, { global: { plugins: [testVuetify] } });
+    const prevPlugins = config.global.plugins;
+    config.global.plugins = [testVuetify];
+    try {
+      mount(Host);
+    } finally {
+      config.global.plugins = prevPlugins;
+    }
     return { api, testVuetify };
   }
 

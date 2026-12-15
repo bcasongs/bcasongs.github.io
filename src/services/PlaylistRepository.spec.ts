@@ -4,21 +4,21 @@ import PlaylistRepository from './PlaylistRepository';
 const mockOnSnapshot = vi.fn();
 const mockUpdateDoc = vi.fn();
 const mockSetDoc = vi.fn();
-const mockDoc = vi.fn(() => ({ _type: 'mock-doc-ref' }));
-const mockArrayUnion = vi.fn((val: unknown) => ({ type: 'arrayUnion', val }));
-const mockArrayRemove = vi.fn((val: unknown) => ({ type: 'arrayRemove', val }));
+const mockDoc = vi.fn((..._args: unknown[]) => ({ _type: 'mock-doc-ref' }));
+const mockArrayUnion = vi.fn((...args: unknown[]) => ({ type: 'arrayUnion', val: args[0] }));
+const mockArrayRemove = vi.fn((...args: unknown[]) => ({ type: 'arrayRemove', val: args[0] }));
 
 vi.mock('../firebaseConfig', () => ({
     db: {}
 }));
 
 vi.mock('firebase/firestore', () => ({
-    doc: (...args: unknown[]) => (mockDoc as any)(...args),
-    onSnapshot: (...args: unknown[]) => (mockOnSnapshot as any)(...args),
-    updateDoc: (...args: unknown[]) => (mockUpdateDoc as any)(...args),
-    setDoc: (...args: unknown[]) => (mockSetDoc as any)(...args),
-    arrayUnion: (...args: unknown[]) => (mockArrayUnion as any)(...args),
-    arrayRemove: (...args: unknown[]) => (mockArrayRemove as any)(...args),
+    doc: (...args: unknown[]) => mockDoc(...args),
+    onSnapshot: (...args: unknown[]) => mockOnSnapshot(...args),
+    updateDoc: (...args: unknown[]) => mockUpdateDoc(...args),
+    setDoc: (...args: unknown[]) => mockSetDoc(...args),
+    arrayUnion: (...args: unknown[]) => mockArrayUnion(...args),
+    arrayRemove: (...args: unknown[]) => mockArrayRemove(...args),
     serverTimestamp: () => 'timestamp'
 }));
 

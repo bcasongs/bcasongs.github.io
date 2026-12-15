@@ -55,7 +55,6 @@ export default {
     _fullyLoaded.value = false;
 
     const songsCollection = collection(db, 'songs');
-    let lastDoc: unknown = null;
 
     try {
       // First page
@@ -70,7 +69,7 @@ export default {
         return;
       }
 
-      lastDoc = firstSnapshot.docs[firstSnapshot.docs.length - 1];
+      let lastDoc: unknown = firstSnapshot.docs[firstSnapshot.docs.length - 1];
 
       // Remaining pages in background
       while (true) {

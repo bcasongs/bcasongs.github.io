@@ -28,7 +28,7 @@ export default [
     }
   },
 
-  // Test files: add Vitest globals
+  // Test files: add Vitest globals and allow inline test host components
   {
     files: ['**/*.spec.ts', '**/*.spec.js', '**/*.test.ts', '**/*.test.js'],
     languageOptions: {
@@ -42,6 +42,9 @@ export default [
         beforeAll: 'readonly',
         afterAll: 'readonly'
       }
+    },
+    rules: {
+      'vue/one-component-per-file': 'off'
     }
   },
 
@@ -67,7 +70,7 @@ export default [
     rules: {
       // Relax rules for incremental migration (JS files still exist)
       '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       'no-useless-assignment': 'warn',
 
       // Vue layout rules - disabled (better handled by Prettier)

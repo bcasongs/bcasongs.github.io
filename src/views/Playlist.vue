@@ -4,10 +4,10 @@
         icon="chevron_left"
         variant="tonal"
         color="surface-variant"
-        @click="goBack"
         class="mr-2"
         density="comfortable"
         rounded="lg"
+        @click="goBack"
       >
       </v-btn>
 
@@ -42,9 +42,9 @@
           <SongCard
             :song="song"
             :is-in-playlist="true"
+            class="flex-grow-1"
             @toggle-playlist="handleTogglePlaylist"
             @share="handleShare"
-            class="flex-grow-1"
           />
           <v-icon class="drag-handle cursor-move text-medium-emphasis mr-2" icon="drag_indicator"></v-icon>
         </div>
@@ -53,7 +53,7 @@
 
     <v-snackbar v-model="snackbar" :timeout="2000" color="inverse-surface">
       {{ snackbarText }}
-      <template v-slot:actions>
+      <template #actions>
         <v-btn color="inverse-primary" variant="text" @click="snackbar = false">Close</v-btn>
       </template>
     </v-snackbar>
