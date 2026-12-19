@@ -4,7 +4,13 @@ import SongsRepository from '../services/SongsRepository';
 
 const { mockSongsData, removeDiacritics } = vi.hoisted(() => ({
   mockSongsData: {
-    value: [] as { id: string; title: string | null; content?: string | null; bookNumber?: string | number | null }[]
+    value: [] as {
+      id: string;
+      title: string | null;
+      content?: string | null;
+      bookNumber?: string | number | null;
+      tags?: string[];
+    }[]
   },
   removeDiacritics: (str: string): string => str.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
 }));
@@ -22,6 +28,9 @@ vi.mock('../services/SongsRepository', () => ({
           normalizedBookNumber: song.bookNumber != null
             ? removeDiacritics(String(song.bookNumber).trim().toLowerCase())
             : '',
+          normalizedTags: Array.isArray(song.tags)
+            ? song.tags.map(t => removeDiacritics(String(t).trim().toLowerCase())).filter(Boolean)
+            : [],
         }));
       }
     },
@@ -34,6 +43,9 @@ describe('useSongs', () => {
     vi.clearAllMocks();
     mockSongsData.value = [];
     (SongsRepository.loading as { value: boolean }).value = false;
+    const { search, selectedTag } = useSongs();
+    search.value = '';
+    selectedTag.value = null;
   });
 
   it('returns all songs when search is empty', () => {
@@ -213,5 +225,37 @@ describe('useSongs', () => {
     search.value = '#';
 
     expect(songs.value.map(s => s.id)).toEqual(['2']);
+  });
+
+  it('computes availableTags with capitalized labels and unique per-song counts', () => {
+    mockSongsData.value = [
+      { id: '1', title: 'O, ce veste minunată', content: 'Lyrics', tags: ['colinde', 'colinde'] },
+      { id: '2', title: 'O, Betleem', content: 'Lyrics', tags: ['colinde'] },
+      { id: '3', title: 'Harul Tău', content: 'Lyrics' }
+    ];
+
+    const { availableTags, totalSongsCount } = useSongs();
+    expect(totalSongsCount.value).toBe(3);
+    expect(availableTags.value).toEqual([
+      { id: 'colinde', label: 'Colinde', count: 2 }
+    ]);
+  });
+
+  it('filters songs by selectedTag and combines with search query', () => {
+    mockSongsData.value = [
+      { id: '1', title: 'O, ce veste minunată', content: 'Betleem', tags: ['colinde'] },
+      { id: '2', title: 'Îngeri mii', content: 'Ceruri', tags: ['colinde'] },
+      { id: '3', title: 'Betleemul vechi', content: 'Imn normal' }
+    ];
+
+    const { songs, search, selectedTag } = useSongs();
+    selectedTag.value = 'colinde';
+    expect(songs.value.map(s => s.id)).toEqual(['1', '2']);
+
+    search.value = 'betleem';
+    expect(songs.value.map(s => s.id)).toEqual(['1']);
+
+    selectedTag.value = null;
+    expect(songs.value.map(s => s.id)).toEqual(['1', '3']);
   });
 });

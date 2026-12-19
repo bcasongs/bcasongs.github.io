@@ -28,33 +28,79 @@
       <v-progress-circular indeterminate color="primary"></v-progress-circular>
     </div>
 
-    <div v-else class="flex-grow-1" style="min-height: 0;">
-      <v-virtual-scroll
-        v-if="songs.length > 0"
-        ref="virtualScrollRef"
-        :items="songs"
-        item-key="id"
-        :item-height="104"
-        class="h-100 pb-16"
-        data-testid="song-virtual-scroll"
-        @scroll.passive="handleScroll"
+    <template v-else>
+      <div
+        v-if="availableTags.length > 0"
+        class="tag-filter-bar px-3 pt-2 pb-1 shrink-0"
+        data-testid="tag-filter-bar"
       >
-        <template #default="{ item }">
-          <SongCard
-            :song="item"
-            :is-in-playlist="isInPlaylist(item.id)"
-            allow-delete
-            @toggle-playlist="handleTogglePlaylist"
-            @share="handleShare"
-            @delete="requestDeleteSong"
-          />
-        </template>
-      </v-virtual-scroll>
+        <v-chip-group
+          v-model="selectedTag"
+          mandatory
+          class="py-0"
+        >
+          <v-chip
+            :value="null"
+            size="small"
+            rounded="lg"
+            :variant="selectedTag === null ? 'tonal' : 'outlined'"
+            :color="selectedTag === null ? 'primary' : 'surface-variant'"
+            :ripple="false"
+            class="tag-filter-chip font-weight-medium my-0"
+            :class="{ 'tag-filter-chip--active': selectedTag === null }"
+            data-testid="tag-chip-all"
+          >
+            <span>Toate</span>
+            <span class="tag-chip-count ml-1">{{ totalSongsCount }}</span>
+          </v-chip>
 
-      <div v-else class="text-center mt-4 text-medium-emphasis">
-        No songs found.
+          <v-chip
+            v-for="tag in availableTags"
+            :key="tag.id"
+            :value="tag.id"
+            size="small"
+            rounded="lg"
+            :variant="selectedTag === tag.id ? 'tonal' : 'outlined'"
+            :color="selectedTag === tag.id ? 'primary' : 'surface-variant'"
+            :ripple="false"
+            class="tag-filter-chip font-weight-medium my-0"
+            :class="{ 'tag-filter-chip--active': selectedTag === tag.id }"
+            :data-testid="`tag-chip-${tag.id}`"
+          >
+            <span>{{ tag.label }}</span>
+            <span class="tag-chip-count ml-1">{{ tag.count }}</span>
+          </v-chip>
+        </v-chip-group>
       </div>
-    </div>
+
+      <div class="flex-grow-1" style="min-height: 0;">
+        <v-virtual-scroll
+          v-if="songs.length > 0"
+          ref="virtualScrollRef"
+          :items="songs"
+          item-key="id"
+          :item-height="104"
+          class="h-100 pb-16"
+          data-testid="song-virtual-scroll"
+          @scroll.passive="handleScroll"
+        >
+          <template #default="{ item }">
+            <SongCard
+              :song="item"
+              :is-in-playlist="isInPlaylist(item.id)"
+              allow-delete
+              @toggle-playlist="handleTogglePlaylist"
+              @share="handleShare"
+              @delete="requestDeleteSong"
+            />
+          </template>
+        </v-virtual-scroll>
+
+        <div v-else class="text-center mt-4 text-medium-emphasis">
+          No songs found.
+        </div>
+      </div>
+    </template>
 
     <v-btn
       v-if="isAuthenticated"
@@ -124,7 +170,7 @@ import SongCard from '../components/SongCard.vue';
 import AppBarActions from '../components/AppBarActions.vue';
 
 const { isAuthenticated } = useAuth();
-const { songs, search, loading } = useSongs();
+const { songs, search, selectedTag, availableTags, totalSongsCount, loading } = useSongs();
 const { isInPlaylist } = usePlaylist();
 const {
   snackbar,
@@ -171,6 +217,10 @@ watch(search, (newValue) => {
   }
   resetScrollPosition();
 });
+
+watch(selectedTag, () => {
+  resetScrollPosition();
+});
 </script>
 
 <style scoped>
@@ -178,6 +228,11 @@ watch(search, (newValue) => {
   height: calc(100vh - var(--v-layout-top, 0px) - var(--v-layout-bottom, 0px));
   height: calc(100dvh - var(--v-layout-top, 0px) - var(--v-layout-bottom, 0px));
   overflow: hidden;
+}
+
+.tag-chip-count {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
 }
 
 .search-field :deep(.v-field) {

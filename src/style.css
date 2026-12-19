@@ -148,6 +148,26 @@ body {
   box-shadow: none;
 }
 
+.tag-filter-chip {
+  background-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(90, 70, 82, 0.18) !important;
+}
+
+.tag-filter-chip--active {
+  background-color: rgba(94, 63, 83, 0.15) !important;
+  border: 1px solid rgba(94, 63, 83, 0.28) !important;
+}
+
+.v-theme--bcasongsDark .tag-filter-chip {
+  background-color: rgba(49, 37, 46, 0.32) !important;
+  border-color: rgba(207, 192, 201, 0.18) !important;
+}
+
+.v-theme--bcasongsDark .tag-filter-chip--active {
+  background-color: rgba(217, 182, 204, 0.2) !important;
+  border: 1px solid rgba(217, 182, 204, 0.34) !important;
+}
+
 #app {
   /* max-width: 1280px; <-- Removed constraint */
   margin: 0;

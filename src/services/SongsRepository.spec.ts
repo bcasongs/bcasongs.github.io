@@ -177,21 +177,21 @@ describe('SongsRepository', () => {
   });
 
   describe('searchIndex', () => {
-    it('should contain normalized and lowercased song data including bookNumber', async () => {
+    it('should contain normalized and lowercased song data including bookNumber and tags', async () => {
       mockGetDocs.mockResolvedValueOnce({
         docs: makeDocs([
-          { id: '1', title: 'Álmost Über', content: 'Cantaré', bookNumber: 42 },
+          { id: '1', title: 'Álmost Über', content: 'Cantaré', bookNumber: 42, tags: ['Colinde', '  '] },
           { id: '2', title: 'No Number', content: 'Lyrics' },
-          { id: '3', title: 'String Number', content: 'Lyrics', bookNumber: ' 12A ' }
+          { id: '3', title: 'String Number', content: 'Lyrics', bookNumber: ' 12A ', tags: ['Închinare'] }
         ])
       });
 
       await SongsRepository.initialize();
 
       expect(SongsRepository.searchIndex.value).toEqual([
-        { id: '1', normalizedTitle: 'almost uber', normalizedContent: 'cantare', normalizedBookNumber: '42' },
-        { id: '2', normalizedTitle: 'no number', normalizedContent: 'lyrics', normalizedBookNumber: '' },
-        { id: '3', normalizedTitle: 'string number', normalizedContent: 'lyrics', normalizedBookNumber: '12a' }
+        { id: '1', normalizedTitle: 'almost uber', normalizedContent: 'cantare', normalizedBookNumber: '42', normalizedTags: ['colinde'] },
+        { id: '2', normalizedTitle: 'no number', normalizedContent: 'lyrics', normalizedBookNumber: '', normalizedTags: [] },
+        { id: '3', normalizedTitle: 'string number', normalizedContent: 'lyrics', normalizedBookNumber: '12a', normalizedTags: ['inchinare'] }
       ]);
     });
   });
