@@ -138,7 +138,8 @@
         v-if="!isEditMode"
         ref="heroHeaderRef"
         data-testid="song-hero-header"
-        class="px-1 pt-1 pb-3 mb-2"
+        class="song-hero-header px-1 pt-1 pb-3 mb-2"
+        :class="{ 'song-hero-header--hidden': isTitleScrolledPast }"
       >
         <h1 data-testid="song-hero-title" class="song-hero-title font-weight-medium text-on-surface">
           {{ song.title }}
@@ -395,10 +396,10 @@ watch(heroHeaderRef, (el) => {
     (entries) => {
       const entry = entries[0];
       if (entry) {
-        isTitleScrolledPast.value = !entry.isIntersecting;
+        isTitleScrolledPast.value = entry.intersectionRatio < 0.9;
       }
     },
-    { rootMargin: '-64px 0px 0px 0px', threshold: 0 }
+    { rootMargin: '-64px 0px 0px 0px', threshold: [0.9] }
   );
   headerObserver.observe(el);
 });
@@ -432,7 +433,7 @@ onUnmounted(() => {
 
 <style scoped>
 .song-detail-bar {
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .bar-crossfade-slot {
@@ -444,7 +445,7 @@ onUnmounted(() => {
 .bar-crossfade-layer {
   position: absolute;
   inset: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .bar-crossfade-actions--hidden {
@@ -465,6 +466,14 @@ onUnmounted(() => {
 .song-content {
   max-width: 720px;
   margin: 0 auto;
+}
+
+.song-hero-header {
+  transition: opacity 0.16s ease;
+}
+
+.song-hero-header--hidden {
+  opacity: 0;
 }
 
 .song-hero-title {

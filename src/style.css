@@ -36,8 +36,13 @@ body {
   }
 }
 
+.v-main {
+  transition: none !important;
+}
+
 .app-bar-glass {
   background: rgba(255, 250, 251, 0.52) !important;
+  color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(136, 102, 118, 0.16);

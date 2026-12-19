@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { flushPromises } from '@vue/test-utils';
 import { mountWithLayout } from '../test-utils';
-import { ref } from 'vue';
+import { defineComponent, KeepAlive, ref } from 'vue';
 import SongList from './SongList.vue';
 import { useSongs } from '../composables/useSongs';
 import type { Mock } from 'vitest';
@@ -222,5 +222,47 @@ describe('SongList.vue', () => {
         mockIsDark.value = true;
         await flushPromises();
         expect(toggleBtn.findComponent({ name: 'VIcon' }).props('icon')).toBe('light_mode');
+    });
+
+    it('renders top bar as in-flow toolbar and resets window scroll on keep-alive reactivation', async () => {
+        const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+        const showList = ref(true);
+
+        const Host = defineComponent({
+            components: { KeepAlive, SongList },
+            setup() {
+                return { showList };
+            },
+            template: `
+                <KeepAlive include="SongList">
+                    <SongList v-if="showList" />
+                </KeepAlive>
+            `
+        });
+
+        const wrapper = mountWithLayout(Host, {
+            global: {
+                stubs: {
+                    SongCard: true,
+                    UserAuth: true,
+                    VVirtualScroll: false
+                }
+            }
+        });
+
+        expect(wrapper.find('[data-testid="song-list-toolbar"]').exists()).toBe(true);
+        expect(wrapper.findComponent({ name: 'VAppBar' }).exists()).toBe(false);
+
+        showList.value = false;
+        await flushPromises();
+
+        Object.defineProperty(window, 'scrollY', { value: 320, configurable: true });
+        showList.value = true;
+        await flushPromises();
+
+        expect(scrollToSpy).toHaveBeenCalledWith(0, 0);
+
+        Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+        scrollToSpy.mockRestore();
     });
 });

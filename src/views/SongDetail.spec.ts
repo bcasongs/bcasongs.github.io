@@ -243,4 +243,45 @@ describe('SongDetail.vue (UI Integration)', () => {
     expect(wrapper.findAll('[data-testid="section-box-chorus"]')).toHaveLength(1);
     expect(wrapper.findAll('[data-testid="section-box-coda"]')).toHaveLength(1);
   });
+
+  it('activates sticky title as soon as hero header intersectionRatio drops below 0.9', async () => {
+    let observerCallback: ((entries: Array<{ intersectionRatio: number }>) => void) | null = null;
+    const originalIO = globalThis.IntersectionObserver;
+
+    class MockIntersectionObserver {
+      constructor(cb: (entries: Array<{ intersectionRatio: number }>) => void) {
+        observerCallback = cb;
+      }
+      observe = vi.fn();
+      disconnect = vi.fn();
+    }
+
+    globalThis.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+
+    try {
+      (useSongEditor as Mock).mockReturnValue({
+        isEditMode: ref(false),
+        paragraphs: ref([]),
+        initializeEditor: vi.fn()
+      });
+
+      const wrapper = await mountAndWait();
+      expect(observerCallback).not.toBeNull();
+      expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('true');
+
+      observerCallback!([{ intersectionRatio: 0.85 }]);
+      await flushPromises();
+
+      expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('false');
+      expect(wrapper.find('[data-testid="song-bar-actions"]').attributes('aria-hidden')).toBe('true');
+
+      observerCallback!([{ intersectionRatio: 0.95 }]);
+      await flushPromises();
+
+      expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('true');
+      expect(wrapper.find('[data-testid="song-bar-actions"]').attributes('aria-hidden')).toBe('false');
+    } finally {
+      globalThis.IntersectionObserver = originalIO;
+    }
+  });
 });
