@@ -4,7 +4,6 @@
       flat
       color="transparent"
       class="app-bar-glass song-list-toolbar"
-      :extension-height="48"
       data-testid="song-list-toolbar"
     >
       <v-container class="pa-0 fill-height d-flex align-center px-3">
@@ -28,82 +27,87 @@
 
         <AppBarActions />
       </v-container>
-
-      <template v-if="availableTags.length > 0" #extension>
-        <v-container
-          class="pa-0 fill-height d-flex align-center px-3 pb-1"
-          data-testid="tag-filter-bar"
-        >
-          <v-chip-group
-            v-model="selectedTag"
-            mandatory
-            class="tag-filter-group py-0"
-          >
-            <v-chip
-              :value="null"
-              rounded="lg"
-              :variant="selectedTag === null ? 'tonal' : 'outlined'"
-              :color="selectedTag === null ? 'primary' : 'surface-variant'"
-              :ripple="false"
-              class="tag-filter-chip font-weight-medium my-0 mr-2"
-              :class="{ 'tag-filter-chip--active': selectedTag === null }"
-              data-testid="tag-chip-all"
-            >
-              <span>Toate</span>
-              <span class="tag-chip-count">{{ totalSongsCount }}</span>
-            </v-chip>
-
-            <v-chip
-              v-for="tag in availableTags"
-              :key="tag.id"
-              :value="tag.id"
-              rounded="lg"
-              :variant="selectedTag === tag.id ? 'tonal' : 'outlined'"
-              :color="selectedTag === tag.id ? 'primary' : 'surface-variant'"
-              :ripple="false"
-              class="tag-filter-chip font-weight-medium my-0 mr-2"
-              :class="{ 'tag-filter-chip--active': selectedTag === tag.id }"
-              :data-testid="`tag-chip-${tag.id}`"
-            >
-              <span>{{ tag.label }}</span>
-              <span class="tag-chip-count">{{ tag.count }}</span>
-            </v-chip>
-          </v-chip-group>
-        </v-container>
-      </template>
     </v-toolbar>
 
     <div v-if="loading && songs.length === 0" class="d-flex justify-center my-4">
       <v-progress-circular indeterminate color="primary"></v-progress-circular>
     </div>
 
-    <div v-else class="flex-grow-1" style="min-height: 0;">
-      <v-virtual-scroll
-        v-if="songs.length > 0"
-        ref="virtualScrollRef"
-        :items="songs"
-        item-key="id"
-        :item-height="104"
-        class="h-100 pb-16"
-        data-testid="song-virtual-scroll"
-        @scroll.passive="handleScroll"
+    <template v-else>
+      <div
+        v-if="availableTags.length > 0"
+        class="tag-filter-bar px-3 pt-3 pb-1 shrink-0"
+        data-testid="tag-filter-bar"
       >
-        <template #default="{ item }">
-          <SongCard
-            :song="item"
-            :is-in-playlist="isInPlaylist(item.id)"
-            allow-delete
-            @toggle-playlist="handleTogglePlaylist"
-            @share="handleShare"
-            @delete="requestDeleteSong"
-          />
-        </template>
-      </v-virtual-scroll>
+        <v-chip-group
+          v-model="selectedTag"
+          mandatory
+          class="tag-filter-group py-0"
+        >
+          <v-chip
+            :value="null"
+            rounded="lg"
+            :variant="selectedTag === null ? 'tonal' : 'outlined'"
+            :color="selectedTag === null ? 'primary' : 'surface-variant'"
+            :ripple="false"
+            class="tag-filter-chip font-weight-medium my-0 mr-2"
+            :class="{ 'tag-filter-chip--active': selectedTag === null }"
+            data-testid="tag-chip-all"
+          >
+            <span>Toate</span>
+            <span class="tag-chip-count">{{ totalSongsCount }}</span>
+          </v-chip>
 
-      <div v-else class="text-center mt-4 text-medium-emphasis">
-        No songs found.
+          <v-chip
+            v-for="tag in availableTags"
+            :key="tag.id"
+            :value="tag.id"
+            rounded="lg"
+            :variant="selectedTag === tag.id ? 'tonal' : 'outlined'"
+            :color="selectedTag === tag.id ? 'primary' : 'surface-variant'"
+            :ripple="false"
+            class="tag-filter-chip font-weight-medium my-0 mr-2"
+            :class="{ 'tag-filter-chip--active': selectedTag === tag.id }"
+            :data-testid="`tag-chip-${tag.id}`"
+          >
+            <span>{{ tag.label }}</span>
+            <span class="tag-chip-count">{{ tag.count }}</span>
+          </v-chip>
+        </v-chip-group>
       </div>
-    </div>
+
+      <div
+        class="flex-grow-1 song-list-scroll-wrap"
+        :class="{ 'song-list-scroll-wrap--masked': availableTags.length > 0 }"
+        style="min-height: 0;"
+      >
+        <v-virtual-scroll
+          v-if="songs.length > 0"
+          ref="virtualScrollRef"
+          :items="songs"
+          item-key="id"
+          :item-height="104"
+          class="h-100 pb-16"
+          data-testid="song-virtual-scroll"
+          @scroll.passive="handleScroll"
+        >
+          <template #default="{ item }">
+            <SongCard
+              :song="item"
+              :is-in-playlist="isInPlaylist(item.id)"
+              allow-delete
+              @toggle-playlist="handleTogglePlaylist"
+              @share="handleShare"
+              @delete="requestDeleteSong"
+            />
+          </template>
+        </v-virtual-scroll>
+
+        <div v-else class="text-center mt-4 text-medium-emphasis">
+          No songs found.
+        </div>
+      </div>
+    </template>
 
     <v-btn
       v-if="isAuthenticated"
@@ -241,6 +245,23 @@ onActivated(() => {
 
 .song-list-toolbar {
   z-index: 2;
+}
+
+.song-list-scroll-wrap--masked {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0, 0, 0, 0.55) 6px,
+    #000 12px,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0, 0, 0, 0.55) 6px,
+    #000 12px,
+    #000 100%
+  );
 }
 
 .tag-filter-group :deep(.v-chip) {
