@@ -31,44 +31,42 @@
     <template v-else>
       <div
         v-if="availableTags.length > 0"
-        class="tag-filter-bar px-3 pt-2 pb-1 shrink-0"
+        class="tag-filter-bar px-3 pt-3 pb-0 shrink-0"
         data-testid="tag-filter-bar"
       >
         <v-chip-group
           v-model="selectedTag"
           mandatory
-          class="py-0"
+          class="tag-filter-group py-0"
         >
           <v-chip
             :value="null"
-            size="small"
             rounded="lg"
             :variant="selectedTag === null ? 'tonal' : 'outlined'"
             :color="selectedTag === null ? 'primary' : 'surface-variant'"
             :ripple="false"
-            class="tag-filter-chip font-weight-medium my-0"
+            class="tag-filter-chip font-weight-medium my-0 mr-2"
             :class="{ 'tag-filter-chip--active': selectedTag === null }"
             data-testid="tag-chip-all"
           >
             <span>Toate</span>
-            <span class="tag-chip-count ml-1">{{ totalSongsCount }}</span>
+            <span class="tag-chip-count">{{ totalSongsCount }}</span>
           </v-chip>
 
           <v-chip
             v-for="tag in availableTags"
             :key="tag.id"
             :value="tag.id"
-            size="small"
             rounded="lg"
             :variant="selectedTag === tag.id ? 'tonal' : 'outlined'"
             :color="selectedTag === tag.id ? 'primary' : 'surface-variant'"
             :ripple="false"
-            class="tag-filter-chip font-weight-medium my-0"
+            class="tag-filter-chip font-weight-medium my-0 mr-2"
             :class="{ 'tag-filter-chip--active': selectedTag === tag.id }"
             :data-testid="`tag-chip-${tag.id}`"
           >
             <span>{{ tag.label }}</span>
-            <span class="tag-chip-count ml-1">{{ tag.count }}</span>
+            <span class="tag-chip-count">{{ tag.count }}</span>
           </v-chip>
         </v-chip-group>
       </div>
@@ -230,8 +228,16 @@ watch(selectedTag, () => {
   overflow: hidden;
 }
 
+.tag-filter-group :deep(.v-chip) {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+}
+
 .tag-chip-count {
-  opacity: 0.65;
+  margin-left: 6px;
+  font-size: 0.75rem;
+  opacity: 0.62;
   font-variant-numeric: tabular-nums;
 }
 
