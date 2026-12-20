@@ -18,7 +18,7 @@
       <AppBarActions :show-playlist="false" />
   </v-app-bar>
 
-  <div>
+  <div class="pb-8">
     <v-container fluid class="pa-0 d-flex flex-column flex-grow-1">
       <div v-if="loading && playlistModel.length === 0" class="d-flex justify-center my-4">
         <v-progress-circular indeterminate color="primary"></v-progress-circular>
@@ -37,16 +37,21 @@
         <div
           v-for="song in playlistModel"
           :key="song.id"
-          class="d-flex align-center"
+          class="playlist-row d-flex align-center"
+          data-testid="playlist-row"
         >
           <SongCard
             :song="song"
             :is-in-playlist="true"
-            class="flex-grow-1"
+            class="flex-grow-1 playlist-song-card"
             @toggle-playlist="handleTogglePlaylist"
             @share="handleShare"
           />
-          <v-icon class="drag-handle cursor-move text-medium-emphasis mr-2" icon="drag_indicator"></v-icon>
+          <v-icon
+            class="drag-handle cursor-move text-medium-emphasis flex-shrink-0 mt-3 mr-3"
+            icon="drag_indicator"
+            data-testid="playlist-drag-handle"
+          ></v-icon>
         </div>
       </VueDraggable>
     </v-container>
@@ -72,3 +77,14 @@ const { snackbar, snackbarText, handleTogglePlaylist, handleShare } = useSongAct
 const { playlistModel, loading } = usePlaylistSongs();
 const { goBack } = useAppNavigation();
 </script>
+
+<style scoped>
+.playlist-row {
+  width: 100%;
+  max-width: 100%;
+}
+
+.playlist-song-card {
+  min-width: 0;
+}
+</style>

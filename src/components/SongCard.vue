@@ -86,3 +86,9 @@ const emit = defineEmits<{
   'delete': [song: Song];
 }>();
 </script>
+
+<style scoped>
+.song-card-item {
+  min-width: 0;
+}
+</style>
