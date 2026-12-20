@@ -3,7 +3,8 @@
     flat
     color="transparent"
     class="song-detail-bar px-2"
-    :class="showStickyTitle ? 'app-bar-glass' : 'app-bar-transparent'"
+    :class="{ 'song-detail-bar--glass': isBarGlassVisible }"
+    :style="barGlassStyle"
   >
     <v-btn
       icon="chevron_left"
@@ -19,9 +20,9 @@
     <div class="bar-crossfade-slot flex-grow-1">
       <div
         data-testid="song-bar-actions"
-        class="bar-crossfade-layer bar-crossfade-actions d-flex align-center justify-end"
-        :class="{ 'bar-crossfade-actions--hidden': showStickyTitle }"
-        :aria-hidden="showStickyTitle"
+        class="bar-crossfade-layer d-flex align-center justify-end"
+        :style="barActionsStyle"
+        :aria-hidden="isStickyTitleActive"
       >
         <AppBarActions />
       </div>
@@ -29,8 +30,8 @@
       <div
         data-testid="sticky-song-title"
         class="bar-crossfade-layer bar-crossfade-title d-flex align-center"
-        :class="{ 'bar-crossfade-title--hidden': !showStickyTitle }"
-        :aria-hidden="!showStickyTitle"
+        :style="stickyTitleStyle"
+        :aria-hidden="!isStickyTitleActive"
       >
         <span class="text-subtitle-1 font-weight-medium text-truncate w-100">
           {{ song?.title }}
@@ -138,10 +139,10 @@
         v-if="!isEditMode"
         ref="heroHeaderRef"
         data-testid="song-hero-header"
-        class="song-hero-header px-1 pt-1 pb-3 mb-2"
-        :class="{ 'song-hero-header--hidden': isTitleScrolledPast }"
+        class="song-hero-header song-hero-box mb-4"
+        :style="heroBoxStyle"
       >
-        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-medium text-on-surface">
+        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-regular text-on-surface">
           {{ song.title }}
         </h1>
       </header>
@@ -332,7 +333,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onUnmounted, nextTick } from 'vue';
+import { ref, computed, onUnmounted, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 
 import { usePlaylist } from '../composables/usePlaylist';
@@ -344,6 +345,7 @@ import { useSongActions } from '../composables/useSongActions';
 import { useCurrentSong } from '../composables/useCurrentSong';
 import { useAppNavigation } from '../composables/useAppNavigation';
 import { useWakeLock } from '../composables/useWakeLock';
+import { useHeroScrollProgress } from '../composables/useHeroScrollProgress';
 import type { Song } from '../services/SongsRepository';
 import LyricsService, { type ParagraphType } from '../services/LyricsService';
 import SongMetaBadges from '../components/SongMetaBadges.vue';
@@ -376,33 +378,14 @@ const songInPlaylist = computed(() => (song.value && song.value.id) ? isInPlayli
 const sectionLabels = computed(() => LyricsService.getSectionLabels(paragraphs.value));
 
 const heroHeaderRef = ref<HTMLElement | null>(null);
-const isTitleScrolledPast = ref(false);
-const showStickyTitle = computed(() => isEditMode.value || isTitleScrolledPast.value);
-let headerObserver: IntersectionObserver | null = null;
-
-const disconnectHeaderObserver = () => {
-  if (headerObserver) {
-    headerObserver.disconnect();
-    headerObserver = null;
-  }
-};
-
-watch(heroHeaderRef, (el) => {
-  disconnectHeaderObserver();
-  isTitleScrolledPast.value = false;
-  if (!el || typeof IntersectionObserver === 'undefined') return;
-
-  headerObserver = new IntersectionObserver(
-    (entries) => {
-      const entry = entries[0];
-      if (entry) {
-        isTitleScrolledPast.value = entry.intersectionRatio < 0.9;
-      }
-    },
-    { rootMargin: '-64px 0px 0px 0px', threshold: [0.9] }
-  );
-  headerObserver.observe(el);
-});
+const {
+  isStickyTitleActive,
+  isBarGlassVisible,
+  heroBoxStyle,
+  barGlassStyle,
+  barActionsStyle,
+  stickyTitleStyle
+} = useHeroScrollProgress(heroHeaderRef, isEditMode);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const textareaRefs = new Map<string, any>();
@@ -426,16 +409,11 @@ const onAddParagraph = (index: number, position: 'above' | 'below') => {
 };
 
 onUnmounted(() => {
-  disconnectHeaderObserver();
   isEditMode.value = false;
 });
 </script>
 
 <style scoped>
-.song-detail-bar {
-  transition: background-color 0.16s ease, border-color 0.16s ease;
-}
-
 .bar-crossfade-slot {
   position: relative;
   min-width: 0;
@@ -445,22 +423,10 @@ onUnmounted(() => {
 .bar-crossfade-layer {
   position: absolute;
   inset: 0;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.bar-crossfade-actions--hidden {
-  opacity: 0;
-  transform: translateY(-5px);
-  pointer-events: none;
 }
 
 .bar-crossfade-title {
   pointer-events: none;
-}
-
-.bar-crossfade-title--hidden {
-  opacity: 0;
-  transform: translateY(5px);
 }
 
 .song-content {
@@ -469,17 +435,20 @@ onUnmounted(() => {
 }
 
 .song-hero-header {
-  transition: opacity 0.16s ease;
-}
-
-.song-hero-header--hidden {
-  opacity: 0;
+  transform-origin: top center;
 }
 
 .song-hero-title {
   font-size: clamp(1.4rem, 4.5vw, 1.75rem);
   line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .song-hero-header,
+  .bar-crossfade-layer {
+    transform: none !important;
+  }
 }
 
 .section-badge {

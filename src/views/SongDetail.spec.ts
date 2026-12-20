@@ -244,19 +244,17 @@ describe('SongDetail.vue (UI Integration)', () => {
     expect(wrapper.findAll('[data-testid="section-box-coda"]')).toHaveLength(1);
   });
 
-  it('activates sticky title as soon as hero header intersectionRatio drops below 0.9', async () => {
-    let observerCallback: ((entries: Array<{ intersectionRatio: number }>) => void) | null = null;
-    const originalIO = globalThis.IntersectionObserver;
+  it('progressively fades hero box and activates sticky title on scroll', async () => {
+    const originalScrollY = Object.getOwnPropertyDescriptor(window, 'scrollY');
+    const setScrollY = (value: number) => {
+      Object.defineProperty(window, 'scrollY', {
+        configurable: true,
+        writable: true,
+        value
+      });
+    };
 
-    class MockIntersectionObserver {
-      constructor(cb: (entries: Array<{ intersectionRatio: number }>) => void) {
-        observerCallback = cb;
-      }
-      observe = vi.fn();
-      disconnect = vi.fn();
-    }
-
-    globalThis.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+    setScrollY(0);
 
     try {
       (useSongEditor as Mock).mockReturnValue({
@@ -266,22 +264,36 @@ describe('SongDetail.vue (UI Integration)', () => {
       });
 
       const wrapper = await mountAndWait();
-      expect(observerCallback).not.toBeNull();
-      expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('true');
+      const hero = wrapper.find('[data-testid="song-hero-header"]');
+      const stickyTitle = wrapper.find('[data-testid="sticky-song-title"]');
+      const barActions = wrapper.find('[data-testid="song-bar-actions"]');
 
-      observerCallback!([{ intersectionRatio: 0.85 }]);
+      expect(stickyTitle.attributes('aria-hidden')).toBe('true');
+      expect(barActions.attributes('aria-hidden')).toBe('false');
+      expect((hero.element as HTMLElement).style.opacity).toBe('1');
+
+      setScrollY(80);
+      window.dispatchEvent(new Event('scroll'));
       await flushPromises();
 
-      expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('false');
-      expect(wrapper.find('[data-testid="song-bar-actions"]').attributes('aria-hidden')).toBe('true');
+      expect(stickyTitle.attributes('aria-hidden')).toBe('false');
+      expect(barActions.attributes('aria-hidden')).toBe('true');
+      expect((hero.element as HTMLElement).style.opacity).toBe('0');
+      expect((stickyTitle.element as HTMLElement).style.opacity).toBe('1');
 
-      observerCallback!([{ intersectionRatio: 0.95 }]);
+      setScrollY(0);
+      window.dispatchEvent(new Event('scroll'));
       await flushPromises();
 
-      expect(wrapper.find('[data-testid="sticky-song-title"]').attributes('aria-hidden')).toBe('true');
-      expect(wrapper.find('[data-testid="song-bar-actions"]').attributes('aria-hidden')).toBe('false');
+      expect(stickyTitle.attributes('aria-hidden')).toBe('true');
+      expect(barActions.attributes('aria-hidden')).toBe('false');
+      expect((hero.element as HTMLElement).style.opacity).toBe('1');
     } finally {
-      globalThis.IntersectionObserver = originalIO;
+      if (originalScrollY) {
+        Object.defineProperty(window, 'scrollY', originalScrollY);
+      } else {
+        setScrollY(0);
+      }
     }
   });
 });
