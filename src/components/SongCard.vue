@@ -30,7 +30,7 @@
             size="small"
             :ripple="false"
             class="mr-2"
-            @click.prevent="emit('toggle-playlist', song.id)"
+            @click.prevent.stop="emit('toggle-playlist', song.id)"
           >
           </v-btn>
 
@@ -42,7 +42,7 @@
             rounded="lg"
             size="small"
             :ripple="false"
-            @click.prevent="emit('share', song)"
+            @click.prevent.stop="emit('share', song)"
           >
           </v-btn>
 

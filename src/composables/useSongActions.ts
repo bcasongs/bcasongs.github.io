@@ -33,6 +33,9 @@ export function useSongActions() {
     if (result.copied) {
       snackbarText.value = 'Link copied to clipboard';
       snackbar.value = true;
+    } else if (!result.shared && !result.cancelled && result.error) {
+      snackbarText.value = 'Could not share link';
+      snackbar.value = true;
     }
   };
 

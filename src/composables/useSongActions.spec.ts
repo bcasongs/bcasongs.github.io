@@ -92,4 +92,34 @@ describe('useSongActions', () => {
     expect(consoleSpy).toHaveBeenCalled();
     consoleSpy.mockRestore();
   });
+
+  it('shows clipboard snackbar when share falls back to copying link', async () => {
+    mockShare.mockResolvedValueOnce({ shared: false, copied: true });
+    const { snackbar, snackbarText, handleShare } = useSongActions();
+
+    await handleShare(sampleSong);
+
+    expect(mockShare).toHaveBeenCalledWith('Amazing Grace', `${window.location.origin}/song/song-1`);
+    expect(snackbar.value).toBe(true);
+    expect(snackbarText.value).toBe('Link copied to clipboard');
+  });
+
+  it('stays quiet when user cancels native share', async () => {
+    mockShare.mockResolvedValueOnce({ shared: false, copied: false, cancelled: true });
+    const { snackbar, handleShare } = useSongActions();
+
+    await handleShare(sampleSong);
+
+    expect(snackbar.value).toBe(false);
+  });
+
+  it('shows error snackbar when sharing and clipboard fallback both fail', async () => {
+    mockShare.mockResolvedValueOnce({ shared: false, copied: false, error: new Error('Blocked') });
+    const { snackbar, snackbarText, handleShare } = useSongActions();
+
+    await handleShare(sampleSong);
+
+    expect(snackbar.value).toBe(true);
+    expect(snackbarText.value).toBe('Could not share link');
+  });
 });
