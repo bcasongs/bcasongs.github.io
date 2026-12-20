@@ -139,10 +139,10 @@
         v-if="!isEditMode"
         ref="heroHeaderRef"
         data-testid="song-hero-header"
-        class="song-hero-header song-hero-box mb-4"
+        class="song-hero-header song-hero-box text-center mb-4"
         :style="heroBoxStyle"
       >
-        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-regular text-on-surface">
+        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-regular">
           {{ song.title }}
         </h1>
       </header>
@@ -439,9 +439,10 @@ onUnmounted(() => {
 }
 
 .song-hero-title {
-  font-size: clamp(1.4rem, 4.5vw, 1.75rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.1rem, 3.8vw, 1.3rem);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: rgba(var(--v-theme-on-surface), 0.86);
 }
 
 @media (prefers-reduced-motion: reduce) {
