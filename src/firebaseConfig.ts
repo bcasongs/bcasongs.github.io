@@ -1,5 +1,11 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  connectFirestoreEmulator
+} from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import type { Firestore } from 'firebase/firestore';
 
@@ -34,6 +40,8 @@ if (!firebaseConfig.projectId) {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
+const emulatorHost = getEnv('VITE_FIRESTORE_EMULATOR_HOST');
+
 // Initialize Firestore
 let db: Firestore;
 if (typeof window === 'undefined') {
@@ -44,8 +52,17 @@ if (typeof window === 'undefined') {
   db = initializeFirestore(app, {
     localCache: persistentLocalCache({
       tabManager: persistentMultipleTabManager()
-    })
+    }),
+    ...(emulatorHost ? { experimentalForceLongPolling: true } : {})
   }, 'songs');
+}
+
+if (emulatorHost) {
+  const [host, portStr] = emulatorHost.split(':');
+  const port = Number(portStr);
+  if (host && Number.isInteger(port)) {
+    connectFirestoreEmulator(db, host, port);
+  }
 }
 
 const auth = getAuth(app);

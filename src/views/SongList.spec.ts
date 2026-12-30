@@ -265,4 +265,20 @@ describe('SongList.vue', () => {
         Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
         scrollToSpy.mockRestore();
     });
+
+    it('renders burger menu button and toggles the navigation drawer on click', async () => {
+        const { useNavigationDrawer } = await import('../composables/useNavigationDrawer');
+        const { isDrawerOpen, closeDrawer } = useNavigationDrawer();
+        closeDrawer();
+
+        const wrapper = mountComponent();
+        const burgerBtn = wrapper.find('[data-testid="nav-drawer-toggle-btn"]');
+
+        expect(burgerBtn.exists()).toBe(true);
+        expect(isDrawerOpen.value).toBe(false);
+
+        await burgerBtn.trigger('click');
+        expect(isDrawerOpen.value).toBe(true);
+        closeDrawer();
+    });
 });

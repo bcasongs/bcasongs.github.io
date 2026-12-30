@@ -23,7 +23,11 @@ const APP_ICONS = [
   'drag_indicator',
   'arrow_drop_down',
   'light_mode',
-  'dark_mode'
+  'dark_mode',
+  'menu',
+  'book_open',
+  'external_link',
+  'calendar'
 ];
 
 describe('Lucide Vuetify Icon Set', () => {

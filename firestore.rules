@@ -1,29 +1,159 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: songs
+// Document ID: auto-generated song ID
+// Fields:
+//   - title: string (required) - song title
+//   - content: string (required) - lyrics / chords
+//   - originalKey: string | null (optional) - musical key
+//   - bookNumber: string | number | null (optional) - songbook index
+//   - tags: list<string> (optional) - searchable tags
+//   - createdAt: timestamp (optional) - creation time
+//   - updatedAt: timestamp (optional) - last update time
+//
+// Collection: playlists
+// Document ID: playlist ID (e.g., "shared")
+// Fields:
+//   - songIds: list<string> - ordered song document IDs
+//   - updatedAt: timestamp - last update time
+//
+// Collection: settings
+// Document ID: auth
+// Fields:
+//   - allowedEmails: list<string> - whitelisted editor emails (read-only from client)
+//
+// Collection: readingPlans
+// Document ID: 4-digit year string matching ^[0-9]{4}$ (e.g., "2027")
+// Fields:
+//   - year: int (required, matches planId, 2000..2100) - calendar year
+//   - title: string (required, 1..200 chars) - plan title/theme
+//   - days: list<{ day: int, references: list<{ label: string, bookCode: string, chapter: int }> }> (required, length 365 or 366) - daily reading entries
+//   - updatedAt: timestamp (optional) - last update time
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user's email is in the auth whitelist
+    function isWhitelisted() {
+      return isAuthenticated() &&
+        request.auth.token.email in get(/databases/$(database)/documents/settings/auth).data.allowedEmails;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate document contains only allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidReadingPlanReference(ref) {
+      return ref is map &&
+        hasRequiredFields(ref, ['label', 'bookCode', 'chapter']) &&
+        hasOnlyAllowedFields(ref, ['label', 'bookCode', 'chapter']) &&
+        ref.label is string &&
+        ref.label.size() > 0 &&
+        ref.label.size() <= 200 &&
+        ref.bookCode is string &&
+        ref.bookCode.matches('^[A-Z0-9]{3}$') &&
+        ref.chapter is int &&
+        ref.chapter >= 1 &&
+        ref.chapter <= 150;
+    }
+
+    function isValidReadingPlanDay(day) {
+      return day is map &&
+        hasRequiredFields(day, ['day', 'references']) &&
+        hasOnlyAllowedFields(day, ['day', 'references']) &&
+        day.day is int &&
+        day.day >= 1 &&
+        day.day <= 366 &&
+        day.references is list &&
+        day.references.size() >= 1 &&
+        day.references.size() <= 10 &&
+        isValidReadingPlanReference(day.references[0]);
+    }
+
+    function isValidReadingPlan(planId, data) {
+      return planId.matches('^[0-9]{4}$') &&
+        hasRequiredFields(data, ['year', 'title', 'days']) &&
+        hasOnlyAllowedFields(data, ['year', 'title', 'days', 'updatedAt']) &&
+        data.year is int &&
+        string(data.year) == planId &&
+        data.year >= 2000 &&
+        data.year <= 2100 &&
+        data.title is string &&
+        data.title.size() > 0 &&
+        data.title.size() <= 200 &&
+        data.days is list &&
+        (data.days.size() == 365 || data.days.size() == 366) &&
+        isValidReadingPlanDay(data.days[0]) &&
+        data.days[0].day == 1 &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
     match /songs/{song} {
       // Allow anyone to read songs
       allow read: if true;
-      
+
       // Allow write only if user's email is in the allowed list
-      allow write: if request.auth != null && 
-                   request.auth.token.email in get(/databases/$(database)/documents/settings/auth).data.allowedEmails;
+      allow write: if isWhitelisted();
     }
 
     match /playlists/{playlist} {
       // Only authenticated users can read playlists
-      allow read: if request.auth != null;
-      
+      allow read: if isAuthenticated();
+
       // Only whitelisted users can write to playlists
-      allow write: if request.auth != null && 
-                   request.auth.token.email in get(/databases/$(database)/documents/settings/auth).data.allowedEmails;
+      allow write: if isWhitelisted();
     }
 
     // Only whitelisted users can read the auth settings to see the list
     match /settings/auth {
-      allow read: if request.auth != null && 
-                   request.auth.token.email in resource.data.allowedEmails;
-      allow write: if false; 
+      allow read: if isAuthenticated() &&
+        request.auth.token.email in resource.data.allowedEmails;
+      allow write: if false;
+    }
+
+    match /readingPlans/{planId} {
+      // Public read so congregation members can view reading plans without logging in
+      allow read: if true;
+
+      // Only whitelisted users can create/update reading plans with strict schema validation
+      allow create: if isWhitelisted() && isValidReadingPlan(planId, request.resource.data);
+      allow update: if isWhitelisted() && isValidReadingPlan(planId, request.resource.data);
+
+      // Only whitelisted users can delete reading plans
+      allow delete: if isWhitelisted();
+    }
+
+    // Default deny for all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

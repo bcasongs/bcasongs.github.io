@@ -93,9 +93,40 @@ body {
   transition: border-color 0.15s ease;
 }
 
+.reading-day-card {
+  min-height: 72px;
+  border: 1px solid rgba(136, 102, 118, 0.2) !important;
+  box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05) !important;
+  background-color: rgb(var(--v-theme-surface)) !important;
+  transition: border-color 0.15s ease;
+}
+
+.reading-day-card--sunday {
+  background-color: rgb(var(--v-theme-surface-container-high)) !important;
+  border-left: 3.5px solid rgba(var(--v-theme-tertiary), 0.7) !important;
+}
+
+.reading-day-card--today {
+  background-color: rgb(var(--v-theme-primary-container)) !important;
+  border: 2px solid rgb(var(--v-theme-primary)) !important;
+}
+
+.reading-plan-summary-card {
+  border: 1px solid rgba(136, 102, 118, 0.2) !important;
+  box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05) !important;
+  background-color: rgb(var(--v-theme-surface)) !important;
+  transition: border-color 0.15s ease;
+}
+
 @media (hover: hover) {
-  .song-card:hover {
-    border-color: rgba(var(--v-theme-primary), 0.35);
+  .song-card:hover,
+  .reading-day-card:hover,
+  .reading-plan-summary-card:hover {
+    border-color: rgba(var(--v-theme-primary), 0.35) !important;
+  }
+
+  .reading-day-card--today:hover {
+    border-color: rgb(var(--v-theme-primary)) !important;
   }
 }
 
@@ -126,15 +157,33 @@ body {
   border-bottom-color: rgba(217, 182, 204, 0.14);
 }
 
-.v-theme--bcasongsDark .song-card {
-  border: 1px solid rgba(217, 182, 204, 0.16);
+.v-theme--bcasongsDark .song-card,
+.v-theme--bcasongsDark .reading-day-card,
+.v-theme--bcasongsDark .reading-plan-summary-card {
+  border: 1px solid rgba(217, 182, 204, 0.16) !important;
   box-shadow: 0 2px 6px rgba(15, 10, 14, 0.24) !important;
   background-color: rgb(var(--v-theme-surface)) !important;
 }
 
+.v-theme--bcasongsDark .reading-day-card--sunday {
+  background-color: rgb(var(--v-theme-surface-container-high)) !important;
+  border-left: 3.5px solid rgba(var(--v-theme-tertiary), 0.75) !important;
+}
+
+.v-theme--bcasongsDark .reading-day-card--today {
+  background-color: rgb(var(--v-theme-primary-container)) !important;
+  border: 2px solid rgb(var(--v-theme-primary)) !important;
+}
+
 @media (hover: hover) {
-  .v-theme--bcasongsDark .song-card:hover {
-    border-color: rgba(var(--v-theme-primary), 0.45);
+  .v-theme--bcasongsDark .song-card:hover,
+  .v-theme--bcasongsDark .reading-day-card:hover,
+  .v-theme--bcasongsDark .reading-plan-summary-card:hover {
+    border-color: rgba(var(--v-theme-primary), 0.45) !important;
+  }
+
+  .v-theme--bcasongsDark .reading-day-card--today:hover {
+    border-color: rgb(var(--v-theme-primary)) !important;
   }
 }
 

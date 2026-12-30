@@ -18,6 +18,16 @@ const routes: RouteRecordRaw[] = [
     name: 'Playlist',
     component: () => import('../views/Playlist.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/plan',
+    name: 'ReadingPlan',
+    component: () => import('../views/ReadingPlan.vue')
+  },
+  {
+    path: '/plan/:year(\\d{4})',
+    name: 'ReadingPlanYear',
+    component: () => import('../views/ReadingPlan.vue')
   }
 ]
 

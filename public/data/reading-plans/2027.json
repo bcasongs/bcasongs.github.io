@@ -1,0 +1,3656 @@
+{
+  "year": 2027,
+  "title": "Căliți și testați în credință",
+  "days": [
+    {
+      "day": 1,
+      "references": [
+        {
+          "label": "Apocalipsa 1-3",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "references": [
+        {
+          "label": "Apocalipsa 4-11",
+          "bookCode": "REV",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "references": [
+        {
+          "label": "Apocalipsa 12-22",
+          "bookCode": "REV",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "references": [
+        {
+          "label": "Apocalipsa 1.1-3",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "references": [
+        {
+          "label": "Apocalipsa 1.4-8",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "references": [
+        {
+          "label": "Apocalipsa 1.9-11",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "references": [
+        {
+          "label": "Apocalipsa 1.12-16",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "references": [
+        {
+          "label": "Apocalipsa 1.17-20",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "references": [
+        {
+          "label": "Apocalipsa 1",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "references": [
+        {
+          "label": "Apocalipsa 1.9-20",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "references": [
+        {
+          "label": "Apocalipsa 2.1-7",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "references": [
+        {
+          "label": "Apocalipsa 2.8-11",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "references": [
+        {
+          "label": "Apocalipsa 2.12-17",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "references": [
+        {
+          "label": "Apocalipsa 2.18-23",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "references": [
+        {
+          "label": "Apocalipsa 2.24-29",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "references": [
+        {
+          "label": "Apocalipsa 2",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "references": [
+        {
+          "label": "Apocalipsa 1-2",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "references": [
+        {
+          "label": "Apocalipsa 3.1-6",
+          "bookCode": "REV",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "references": [
+        {
+          "label": "Apocalipsa 3.7-13",
+          "bookCode": "REV",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "references": [
+        {
+          "label": "Apocalipsa 3.14-22",
+          "bookCode": "REV",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "references": [
+        {
+          "label": "Apocalipsa 2-3",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "references": [
+        {
+          "label": "Apocalipsa 4",
+          "bookCode": "REV",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "references": [
+        {
+          "label": "Apocalipsa 3-4",
+          "bookCode": "REV",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "references": [
+        {
+          "label": "Apocalipsa 2-4",
+          "bookCode": "REV",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "references": [
+        {
+          "label": "Apocalipsa 5",
+          "bookCode": "REV",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 26,
+      "references": [
+        {
+          "label": "Apocalipsa 6.1-8",
+          "bookCode": "REV",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 27,
+      "references": [
+        {
+          "label": "Apocalipsa 6.9-17",
+          "bookCode": "REV",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 28,
+      "references": [
+        {
+          "label": "Apocalipsa 7.1-8",
+          "bookCode": "REV",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 29,
+      "references": [
+        {
+          "label": "Apocalipsa 7.9-17",
+          "bookCode": "REV",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "references": [
+        {
+          "label": "Apocalipsa 5-7",
+          "bookCode": "REV",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 31,
+      "references": [
+        {
+          "label": "Apocalipsa 7",
+          "bookCode": "REV",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 32,
+      "references": [
+        {
+          "label": "Apocalipsa 8",
+          "bookCode": "REV",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 33,
+      "references": [
+        {
+          "label": "Apocalipsa 9",
+          "bookCode": "REV",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 34,
+      "references": [
+        {
+          "label": "Apocalipsa 10",
+          "bookCode": "REV",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 35,
+      "references": [
+        {
+          "label": "Apocalipsa 11.1-14",
+          "bookCode": "REV",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 36,
+      "references": [
+        {
+          "label": "Apocalipsa 11.15-19",
+          "bookCode": "REV",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 37,
+      "references": [
+        {
+          "label": "Apocalipsa 8-11",
+          "bookCode": "REV",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 38,
+      "references": [
+        {
+          "label": "Apocalipsa 9-11",
+          "bookCode": "REV",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 39,
+      "references": [
+        {
+          "label": "Apocalipsa 12",
+          "bookCode": "REV",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 40,
+      "references": [
+        {
+          "label": "Apocalipsa 13.1-10",
+          "bookCode": "REV",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 41,
+      "references": [
+        {
+          "label": "Apocalipsa 13.11-18",
+          "bookCode": "REV",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 42,
+      "references": [
+        {
+          "label": "Apocalipsa 14.1-13",
+          "bookCode": "REV",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 43,
+      "references": [
+        {
+          "label": "Apocalipsa 14.14-20",
+          "bookCode": "REV",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 44,
+      "references": [
+        {
+          "label": "Apocalipsa 12-14",
+          "bookCode": "REV",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 45,
+      "references": [
+        {
+          "label": "Apocalipsa 14",
+          "bookCode": "REV",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 46,
+      "references": [
+        {
+          "label": "Apocalipsa 15",
+          "bookCode": "REV",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 47,
+      "references": [
+        {
+          "label": "Apocalipsa 16.1-7",
+          "bookCode": "REV",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 48,
+      "references": [
+        {
+          "label": "Apocalipsa 16.8-11",
+          "bookCode": "REV",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 49,
+      "references": [
+        {
+          "label": "Apocalipsa 16.12-16",
+          "bookCode": "REV",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 50,
+      "references": [
+        {
+          "label": "Apocalipsa 16.17-21",
+          "bookCode": "REV",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 51,
+      "references": [
+        {
+          "label": "Apocalipsa 15-16",
+          "bookCode": "REV",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 52,
+      "references": [
+        {
+          "label": "Apocalipsa 12-16",
+          "bookCode": "REV",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 53,
+      "references": [
+        {
+          "label": "Apocalipsa 17.1-6",
+          "bookCode": "REV",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 54,
+      "references": [
+        {
+          "label": "Apocalipsa 17.7-18",
+          "bookCode": "REV",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 55,
+      "references": [
+        {
+          "label": "Apocalipsa 18",
+          "bookCode": "REV",
+          "chapter": 18
+        }
+      ]
+    },
+    {
+      "day": 56,
+      "references": [
+        {
+          "label": "Apocalipsa 19.1-10",
+          "bookCode": "REV",
+          "chapter": 19
+        }
+      ]
+    },
+    {
+      "day": 57,
+      "references": [
+        {
+          "label": "Apocalipsa 19.11-21",
+          "bookCode": "REV",
+          "chapter": 19
+        }
+      ]
+    },
+    {
+      "day": 58,
+      "references": [
+        {
+          "label": "Apocalipsa 17-19",
+          "bookCode": "REV",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 59,
+      "references": [
+        {
+          "label": "Apocalipsa 19",
+          "bookCode": "REV",
+          "chapter": 19
+        }
+      ]
+    },
+    {
+      "day": 60,
+      "references": [
+        {
+          "label": "Apocalipsa 20.1-10",
+          "bookCode": "REV",
+          "chapter": 20
+        }
+      ]
+    },
+    {
+      "day": 61,
+      "references": [
+        {
+          "label": "Apocalipsa 20.11-15",
+          "bookCode": "REV",
+          "chapter": 20
+        }
+      ]
+    },
+    {
+      "day": 62,
+      "references": [
+        {
+          "label": "Apocalipsa 21.1-8",
+          "bookCode": "REV",
+          "chapter": 21
+        }
+      ]
+    },
+    {
+      "day": 63,
+      "references": [
+        {
+          "label": "Apocalipsa 21.9-22.5",
+          "bookCode": "REV",
+          "chapter": 21
+        }
+      ]
+    },
+    {
+      "day": 64,
+      "references": [
+        {
+          "label": "Apocalipsa 22.6-21",
+          "bookCode": "REV",
+          "chapter": 22
+        }
+      ]
+    },
+    {
+      "day": 65,
+      "references": [
+        {
+          "label": "Apocalipsa 20-22",
+          "bookCode": "REV",
+          "chapter": 20
+        }
+      ]
+    },
+    {
+      "day": 66,
+      "references": [
+        {
+          "label": "Apocalipsa 17-22",
+          "bookCode": "REV",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 67,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 1",
+          "bookCode": "ACT",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 68,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 2.1-13",
+          "bookCode": "ACT",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 69,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 2.14-41",
+          "bookCode": "ACT",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 70,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 2.42-47",
+          "bookCode": "ACT",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 71,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 3",
+          "bookCode": "ACT",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 72,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 1-3",
+          "bookCode": "ACT",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 73,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 2",
+          "bookCode": "ACT",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 74,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 4.1-22",
+          "bookCode": "ACT",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 75,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 4.23-37",
+          "bookCode": "ACT",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 76,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 5.1-16",
+          "bookCode": "ACT",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 77,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 5.17-42",
+          "bookCode": "ACT",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 78,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 6",
+          "bookCode": "ACT",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 79,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 4-6",
+          "bookCode": "ACT",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 80,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 1-6",
+          "bookCode": "ACT",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 81,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 7.1-53",
+          "bookCode": "ACT",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 82,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 7.54-8.8",
+          "bookCode": "ACT",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 83,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 8.9-25",
+          "bookCode": "ACT",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 84,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 8.26-40",
+          "bookCode": "ACT",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 85,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 9",
+          "bookCode": "ACT",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 86,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 7-9",
+          "bookCode": "ACT",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 87,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 9",
+          "bookCode": "ACT",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 88,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 10.1-23",
+          "bookCode": "ACT",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 89,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 10.24-48",
+          "bookCode": "ACT",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 90,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 11.1-18",
+          "bookCode": "ACT",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 91,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 11.19-30",
+          "bookCode": "ACT",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 92,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 12",
+          "bookCode": "ACT",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 93,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 10-12",
+          "bookCode": "ACT",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 94,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 8-12",
+          "bookCode": "ACT",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 95,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 13.1-12",
+          "bookCode": "ACT",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 96,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 13.13-41",
+          "bookCode": "ACT",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 97,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 13.42-52",
+          "bookCode": "ACT",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 98,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 14.1-18",
+          "bookCode": "ACT",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 99,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 14.19-28",
+          "bookCode": "ACT",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 100,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 13-14",
+          "bookCode": "ACT",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 101,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 13",
+          "bookCode": "ACT",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 102,
+      "references": [
+        {
+          "label": "Galateni 1.1-10",
+          "bookCode": "GAL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 103,
+      "references": [
+        {
+          "label": "Galateni 1.11-24",
+          "bookCode": "GAL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 104,
+      "references": [
+        {
+          "label": "Galateni 2",
+          "bookCode": "GAL",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 105,
+      "references": [
+        {
+          "label": "Galateni 3.1-14",
+          "bookCode": "GAL",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 106,
+      "references": [
+        {
+          "label": "Galateni 3.15-29",
+          "bookCode": "GAL",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 107,
+      "references": [
+        {
+          "label": "Galateni 1-3",
+          "bookCode": "GAL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 108,
+      "references": [
+        {
+          "label": "Galateni 1-2",
+          "bookCode": "GAL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 109,
+      "references": [
+        {
+          "label": "Galateni 4.1-20",
+          "bookCode": "GAL",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 110,
+      "references": [
+        {
+          "label": "Galateni 4.21-31",
+          "bookCode": "GAL",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 111,
+      "references": [
+        {
+          "label": "Galateni 5.1-12",
+          "bookCode": "GAL",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 112,
+      "references": [
+        {
+          "label": "Galateni 5.13-26",
+          "bookCode": "GAL",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 113,
+      "references": [
+        {
+          "label": "Galateni 6",
+          "bookCode": "GAL",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 114,
+      "references": [
+        {
+          "label": "Galateni 4-6",
+          "bookCode": "GAL",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 115,
+      "references": [
+        {
+          "label": "Galateni 5-6",
+          "bookCode": "GAL",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 116,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 15.1-21",
+          "bookCode": "ACT",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 117,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 15.22-35",
+          "bookCode": "ACT",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 118,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 15.36-16.10",
+          "bookCode": "ACT",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 119,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 16.11-40",
+          "bookCode": "ACT",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 120,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 17.1-15",
+          "bookCode": "ACT",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 121,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 15-17.15",
+          "bookCode": "ACT",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 122,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 15-16",
+          "bookCode": "ACT",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 123,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 1",
+          "bookCode": "1TH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 124,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 2.1-12",
+          "bookCode": "1TH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 125,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 2.13-16",
+          "bookCode": "1TH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 126,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 2.17-3.5",
+          "bookCode": "1TH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 127,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 3.6-13",
+          "bookCode": "1TH",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 128,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 1-3",
+          "bookCode": "1TH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 129,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 2-3",
+          "bookCode": "1TH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 130,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 4.1-12",
+          "bookCode": "1TH",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 131,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 4.13-18",
+          "bookCode": "1TH",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 132,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 5.1-11",
+          "bookCode": "1TH",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 133,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 5.12-28",
+          "bookCode": "1TH",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 134,
+      "references": [
+        {
+          "label": "2 Tesaloniceni 1",
+          "bookCode": "2TH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 135,
+      "references": [
+        {
+          "label": "1 Tesaloniceni 1-5",
+          "bookCode": "1TH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 136,
+      "references": [
+        {
+          "label": "2 Tesaloniceni 1",
+          "bookCode": "2TH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 137,
+      "references": [
+        {
+          "label": "2 Tesaloniceni 2.1-12",
+          "bookCode": "2TH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 138,
+      "references": [
+        {
+          "label": "2 Tesaloniceni 2.13-17",
+          "bookCode": "2TH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 139,
+      "references": [
+        {
+          "label": "2 Tesaloniceni 3",
+          "bookCode": "2TH",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 140,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 17.16-34",
+          "bookCode": "ACT",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 141,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 18.1-18",
+          "bookCode": "ACT",
+          "chapter": 18
+        }
+      ]
+    },
+    {
+      "day": 142,
+      "references": [
+        {
+          "label": "2 Tesaloniceni 1-3",
+          "bookCode": "2TH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 143,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 17.16-18.18",
+          "bookCode": "ACT",
+          "chapter": 17
+        }
+      ]
+    },
+    {
+      "day": 144,
+      "references": [
+        {
+          "label": "1 Corinteni 1.1-17",
+          "bookCode": "1CO",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 145,
+      "references": [
+        {
+          "label": "1 Corinteni 1.18-31",
+          "bookCode": "1CO",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 146,
+      "references": [
+        {
+          "label": "1 Corinteni 2",
+          "bookCode": "1CO",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 147,
+      "references": [
+        {
+          "label": "1 Corinteni 3.1-9",
+          "bookCode": "1CO",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 148,
+      "references": [
+        {
+          "label": "1 Corinteni 3.10-23",
+          "bookCode": "1CO",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 149,
+      "references": [
+        {
+          "label": "1 Corinteni 1-3",
+          "bookCode": "1CO",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 150,
+      "references": [
+        {
+          "label": "1 Corinteni 3",
+          "bookCode": "1CO",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 151,
+      "references": [
+        {
+          "label": "1 Corinteni 4.1-13",
+          "bookCode": "1CO",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 152,
+      "references": [
+        {
+          "label": "1 Corinteni 4.14-21",
+          "bookCode": "1CO",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 153,
+      "references": [
+        {
+          "label": "1 Corinteni 5",
+          "bookCode": "1CO",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 154,
+      "references": [
+        {
+          "label": "1 Corinteni 6.1-11",
+          "bookCode": "1CO",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 155,
+      "references": [
+        {
+          "label": "1 Corinteni 6.12-20",
+          "bookCode": "1CO",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 156,
+      "references": [
+        {
+          "label": "1 Corinteni 4-6",
+          "bookCode": "1CO",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 157,
+      "references": [
+        {
+          "label": "1 Corinteni 4-5",
+          "bookCode": "1CO",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 158,
+      "references": [
+        {
+          "label": "1 Corinteni 7.1-16",
+          "bookCode": "1CO",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 159,
+      "references": [
+        {
+          "label": "1 Corinteni 7.17-24",
+          "bookCode": "1CO",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 160,
+      "references": [
+        {
+          "label": "1 Corinteni 7.25-40",
+          "bookCode": "1CO",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 161,
+      "references": [
+        {
+          "label": "1 Corinteni 8",
+          "bookCode": "1CO",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 162,
+      "references": [
+        {
+          "label": "1 Corinteni 9",
+          "bookCode": "1CO",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 163,
+      "references": [
+        {
+          "label": "1 Corinteni 7-9",
+          "bookCode": "1CO",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 164,
+      "references": [
+        {
+          "label": "1 Corinteni 7",
+          "bookCode": "1CO",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 165,
+      "references": [
+        {
+          "label": "1 Corinteni 10.1-13",
+          "bookCode": "1CO",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 166,
+      "references": [
+        {
+          "label": "1 Corinteni 10.14-11.1",
+          "bookCode": "1CO",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 167,
+      "references": [
+        {
+          "label": "1 Corinteni 11.2-16",
+          "bookCode": "1CO",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 168,
+      "references": [
+        {
+          "label": "1 Corinteni 11.17-34",
+          "bookCode": "1CO",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 169,
+      "references": [
+        {
+          "label": "1 Corinteni 12-13",
+          "bookCode": "1CO",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 170,
+      "references": [
+        {
+          "label": "1 Corinteni 10-13",
+          "bookCode": "1CO",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 171,
+      "references": [
+        {
+          "label": "1 Corinteni 11-13",
+          "bookCode": "1CO",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 172,
+      "references": [
+        {
+          "label": "1 Corinteni 14.1-25",
+          "bookCode": "1CO",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 173,
+      "references": [
+        {
+          "label": "1 Corinteni 14.26-40",
+          "bookCode": "1CO",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 174,
+      "references": [
+        {
+          "label": "1 Corinteni 15.1-34",
+          "bookCode": "1CO",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 175,
+      "references": [
+        {
+          "label": "1 Corinteni 15.35-58",
+          "bookCode": "1CO",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 176,
+      "references": [
+        {
+          "label": "1 Corinteni 16",
+          "bookCode": "1CO",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 177,
+      "references": [
+        {
+          "label": "1 Corinteni 14-16",
+          "bookCode": "1CO",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 178,
+      "references": [
+        {
+          "label": "1 Corinteni 15",
+          "bookCode": "1CO",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 179,
+      "references": [
+        {
+          "label": "2 Corinteni 1.1-11",
+          "bookCode": "2CO",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 180,
+      "references": [
+        {
+          "label": "2 Corinteni 1.12-2.4",
+          "bookCode": "2CO",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 181,
+      "references": [
+        {
+          "label": "2 Corinteni 2.5-17",
+          "bookCode": "2CO",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 182,
+      "references": [
+        {
+          "label": "2 Corinteni 3.1-6",
+          "bookCode": "2CO",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 183,
+      "references": [
+        {
+          "label": "2 Corinteni 3.7-18",
+          "bookCode": "2CO",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 184,
+      "references": [
+        {
+          "label": "2 Corinteni 1-3",
+          "bookCode": "2CO",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 185,
+      "references": [
+        {
+          "label": "2 Corinteni 3",
+          "bookCode": "2CO",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 186,
+      "references": [
+        {
+          "label": "2 Corinteni 4",
+          "bookCode": "2CO",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 187,
+      "references": [
+        {
+          "label": "2 Corinteni 5.1-10",
+          "bookCode": "2CO",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 188,
+      "references": [
+        {
+          "label": "2 Corinteni 5.11-6.13",
+          "bookCode": "2CO",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 189,
+      "references": [
+        {
+          "label": "2 Corinteni 6.14-7.1",
+          "bookCode": "2CO",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 190,
+      "references": [
+        {
+          "label": "2 Corinteni 7.2-16",
+          "bookCode": "2CO",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 191,
+      "references": [
+        {
+          "label": "2 Corinteni 4-7",
+          "bookCode": "2CO",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 192,
+      "references": [
+        {
+          "label": "2 Corinteni 5-7",
+          "bookCode": "2CO",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 193,
+      "references": [
+        {
+          "label": "2 Corinteni 8.1-15",
+          "bookCode": "2CO",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 194,
+      "references": [
+        {
+          "label": "2 Corinteni 8.16-24",
+          "bookCode": "2CO",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 195,
+      "references": [
+        {
+          "label": "2 Corinteni 9",
+          "bookCode": "2CO",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 196,
+      "references": [
+        {
+          "label": "2 Corinteni 10.1-11",
+          "bookCode": "2CO",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 197,
+      "references": [
+        {
+          "label": "2 Corinteni 10.12-18",
+          "bookCode": "2CO",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 198,
+      "references": [
+        {
+          "label": "2 Corinteni 8-10",
+          "bookCode": "2CO",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 199,
+      "references": [
+        {
+          "label": "2 Corinteni 8-9",
+          "bookCode": "2CO",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 200,
+      "references": [
+        {
+          "label": "2 Corinteni 11.1-15",
+          "bookCode": "2CO",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 201,
+      "references": [
+        {
+          "label": "2 Corinteni 11.16-33",
+          "bookCode": "2CO",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 202,
+      "references": [
+        {
+          "label": "2 Corinteni 12.1-10",
+          "bookCode": "2CO",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 203,
+      "references": [
+        {
+          "label": "2 Corinteni 12.11-21",
+          "bookCode": "2CO",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 204,
+      "references": [
+        {
+          "label": "2 Corinteni 13",
+          "bookCode": "2CO",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 205,
+      "references": [
+        {
+          "label": "2 Corinteni 11-13",
+          "bookCode": "2CO",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 206,
+      "references": [
+        {
+          "label": "2 Corinteni 10-13",
+          "bookCode": "2CO",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 207,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 18.19-28",
+          "bookCode": "ACT",
+          "chapter": 18
+        }
+      ]
+    },
+    {
+      "day": 208,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 19.1-10",
+          "bookCode": "ACT",
+          "chapter": 19
+        }
+      ]
+    },
+    {
+      "day": 209,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 19.11-20",
+          "bookCode": "ACT",
+          "chapter": 19
+        }
+      ]
+    },
+    {
+      "day": 210,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 19.21-41",
+          "bookCode": "ACT",
+          "chapter": 19
+        }
+      ]
+    },
+    {
+      "day": 211,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 20",
+          "bookCode": "ACT",
+          "chapter": 20
+        }
+      ]
+    },
+    {
+      "day": 212,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 18.19-20.38",
+          "bookCode": "ACT",
+          "chapter": 18
+        }
+      ]
+    },
+    {
+      "day": 213,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 20",
+          "bookCode": "ACT",
+          "chapter": 20
+        }
+      ]
+    },
+    {
+      "day": 214,
+      "references": [
+        {
+          "label": "Efeseni 1.1-14",
+          "bookCode": "EPH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 215,
+      "references": [
+        {
+          "label": "Efeseni 1.15-23",
+          "bookCode": "EPH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 216,
+      "references": [
+        {
+          "label": "Efeseni 2.1-10",
+          "bookCode": "EPH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 217,
+      "references": [
+        {
+          "label": "Efeseni 2.11-22",
+          "bookCode": "EPH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 218,
+      "references": [
+        {
+          "label": "Efeseni 3",
+          "bookCode": "EPH",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 219,
+      "references": [
+        {
+          "label": "Efeseni 1-3",
+          "bookCode": "EPH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 220,
+      "references": [
+        {
+          "label": "Efeseni 2-3",
+          "bookCode": "EPH",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 221,
+      "references": [
+        {
+          "label": "Efeseni 4.1-16",
+          "bookCode": "EPH",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 222,
+      "references": [
+        {
+          "label": "Efeseni 4.17-32",
+          "bookCode": "EPH",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 223,
+      "references": [
+        {
+          "label": "Efeseni 5.1-21",
+          "bookCode": "EPH",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 224,
+      "references": [
+        {
+          "label": "Efeseni 5.22-6.9",
+          "bookCode": "EPH",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 225,
+      "references": [
+        {
+          "label": "Efeseni 6.10-24",
+          "bookCode": "EPH",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 226,
+      "references": [
+        {
+          "label": "Efeseni 4-6",
+          "bookCode": "EPH",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 227,
+      "references": [
+        {
+          "label": "Efeseni 1-6",
+          "bookCode": "EPH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 228,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 21.1-16",
+          "bookCode": "ACT",
+          "chapter": 21
+        }
+      ]
+    },
+    {
+      "day": 229,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 21.17-36",
+          "bookCode": "ACT",
+          "chapter": 21
+        }
+      ]
+    },
+    {
+      "day": 230,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 21.37-22.21",
+          "bookCode": "ACT",
+          "chapter": 21
+        }
+      ]
+    },
+    {
+      "day": 231,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 22.22-23.11",
+          "bookCode": "ACT",
+          "chapter": 22
+        }
+      ]
+    },
+    {
+      "day": 232,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 23.12-35",
+          "bookCode": "ACT",
+          "chapter": 23
+        }
+      ]
+    },
+    {
+      "day": 233,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 21-23",
+          "bookCode": "ACT",
+          "chapter": 21
+        }
+      ]
+    },
+    {
+      "day": 234,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 22",
+          "bookCode": "ACT",
+          "chapter": 22
+        }
+      ]
+    },
+    {
+      "day": 235,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 24",
+          "bookCode": "ACT",
+          "chapter": 24
+        }
+      ]
+    },
+    {
+      "day": 236,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 25.1-12",
+          "bookCode": "ACT",
+          "chapter": 25
+        }
+      ]
+    },
+    {
+      "day": 237,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 25.13-27",
+          "bookCode": "ACT",
+          "chapter": 25
+        }
+      ]
+    },
+    {
+      "day": 238,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 26.1-23",
+          "bookCode": "ACT",
+          "chapter": 26
+        }
+      ]
+    },
+    {
+      "day": 239,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 26.24-32",
+          "bookCode": "ACT",
+          "chapter": 26
+        }
+      ]
+    },
+    {
+      "day": 240,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 24-26",
+          "bookCode": "ACT",
+          "chapter": 24
+        }
+      ]
+    },
+    {
+      "day": 241,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 26",
+          "bookCode": "ACT",
+          "chapter": 26
+        }
+      ]
+    },
+    {
+      "day": 242,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 27.1-12",
+          "bookCode": "ACT",
+          "chapter": 27
+        }
+      ]
+    },
+    {
+      "day": 243,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 27.13-26",
+          "bookCode": "ACT",
+          "chapter": 27
+        }
+      ]
+    },
+    {
+      "day": 244,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 27.27-44",
+          "bookCode": "ACT",
+          "chapter": 27
+        }
+      ]
+    },
+    {
+      "day": 245,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 28.1-16",
+          "bookCode": "ACT",
+          "chapter": 28
+        }
+      ]
+    },
+    {
+      "day": 246,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 28.17-31",
+          "bookCode": "ACT",
+          "chapter": 28
+        }
+      ]
+    },
+    {
+      "day": 247,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 27-28",
+          "bookCode": "ACT",
+          "chapter": 27
+        }
+      ]
+    },
+    {
+      "day": 248,
+      "references": [
+        {
+          "label": "Faptele Apostolilor 16.11-40",
+          "bookCode": "ACT",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 249,
+      "references": [
+        {
+          "label": "Filipeni 1.1-11",
+          "bookCode": "PHP",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 250,
+      "references": [
+        {
+          "label": "Filipeni 1.12-30",
+          "bookCode": "PHP",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 251,
+      "references": [
+        {
+          "label": "Filipeni 2",
+          "bookCode": "PHP",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 252,
+      "references": [
+        {
+          "label": "Filipeni 3.1-4.1",
+          "bookCode": "PHP",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 253,
+      "references": [
+        {
+          "label": "Filipeni 4.2-23",
+          "bookCode": "PHP",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 254,
+      "references": [
+        {
+          "label": "Filipeni 1-4",
+          "bookCode": "PHP",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 255,
+      "references": [
+        {
+          "label": "Filipeni 2",
+          "bookCode": "PHP",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 256,
+      "references": [
+        {
+          "label": "Coloseni 1.1-23",
+          "bookCode": "COL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 257,
+      "references": [
+        {
+          "label": "Coloseni 1.24-2.5",
+          "bookCode": "COL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 258,
+      "references": [
+        {
+          "label": "Coloseni 2.6-23",
+          "bookCode": "COL",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 259,
+      "references": [
+        {
+          "label": "Coloseni 3.1-17",
+          "bookCode": "COL",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 260,
+      "references": [
+        {
+          "label": "Coloseni 3.18-4.18",
+          "bookCode": "COL",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 261,
+      "references": [
+        {
+          "label": "Coloseni 1-4",
+          "bookCode": "COL",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 262,
+      "references": [
+        {
+          "label": "Coloseni 3-4",
+          "bookCode": "COL",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 263,
+      "references": [
+        {
+          "label": "Filimon 1",
+          "bookCode": "PHM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 264,
+      "references": [
+        {
+          "label": "Filimon 1.1-7",
+          "bookCode": "PHM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 265,
+      "references": [
+        {
+          "label": "Filimon 1.8-25",
+          "bookCode": "PHM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 266,
+      "references": [
+        {
+          "label": "Romani 1.1-17",
+          "bookCode": "ROM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 267,
+      "references": [
+        {
+          "label": "Romani 1.18-32",
+          "bookCode": "ROM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 268,
+      "references": [
+        {
+          "label": "Filimon 1",
+          "bookCode": "PHM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 269,
+      "references": [
+        {
+          "label": "Romani 1",
+          "bookCode": "ROM",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 270,
+      "references": [
+        {
+          "label": "Romani 2.1-16",
+          "bookCode": "ROM",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 271,
+      "references": [
+        {
+          "label": "Romani 2.17-29",
+          "bookCode": "ROM",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 272,
+      "references": [
+        {
+          "label": "Romani 3.1-20",
+          "bookCode": "ROM",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 273,
+      "references": [
+        {
+          "label": "Romani 3.21-31",
+          "bookCode": "ROM",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 274,
+      "references": [
+        {
+          "label": "Romani 4",
+          "bookCode": "ROM",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 275,
+      "references": [
+        {
+          "label": "Romani 2-4",
+          "bookCode": "ROM",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 276,
+      "references": [
+        {
+          "label": "Romani 3-4",
+          "bookCode": "ROM",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 277,
+      "references": [
+        {
+          "label": "Romani 5.1-11",
+          "bookCode": "ROM",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 278,
+      "references": [
+        {
+          "label": "Romani 5.12-21",
+          "bookCode": "ROM",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 279,
+      "references": [
+        {
+          "label": "Romani 6",
+          "bookCode": "ROM",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 280,
+      "references": [
+        {
+          "label": "Romani 7.1-6",
+          "bookCode": "ROM",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 281,
+      "references": [
+        {
+          "label": "Romani 7.7-25",
+          "bookCode": "ROM",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 282,
+      "references": [
+        {
+          "label": "Romani 5-7",
+          "bookCode": "ROM",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 283,
+      "references": [
+        {
+          "label": "Romani 5-6",
+          "bookCode": "ROM",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 284,
+      "references": [
+        {
+          "label": "Romani 8.1-17",
+          "bookCode": "ROM",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 285,
+      "references": [
+        {
+          "label": "Romani 8.18-30",
+          "bookCode": "ROM",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 286,
+      "references": [
+        {
+          "label": "Romani 8.31-39",
+          "bookCode": "ROM",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 287,
+      "references": [
+        {
+          "label": "Romani 9.1-29",
+          "bookCode": "ROM",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 288,
+      "references": [
+        {
+          "label": "Romani 9.30-10.4",
+          "bookCode": "ROM",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 289,
+      "references": [
+        {
+          "label": "Romani 8-10.4",
+          "bookCode": "ROM",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 290,
+      "references": [
+        {
+          "label": "Romani 8",
+          "bookCode": "ROM",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 291,
+      "references": [
+        {
+          "label": "Romani 10.5-13",
+          "bookCode": "ROM",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 292,
+      "references": [
+        {
+          "label": "Romani 10.14-21",
+          "bookCode": "ROM",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 293,
+      "references": [
+        {
+          "label": "Romani 11.1-10",
+          "bookCode": "ROM",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 294,
+      "references": [
+        {
+          "label": "Romani 11.11-24",
+          "bookCode": "ROM",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 295,
+      "references": [
+        {
+          "label": "Romani 11.25-36",
+          "bookCode": "ROM",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 296,
+      "references": [
+        {
+          "label": "Romani 10-11",
+          "bookCode": "ROM",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 297,
+      "references": [
+        {
+          "label": "Romani 9-11",
+          "bookCode": "ROM",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 298,
+      "references": [
+        {
+          "label": "Romani 12.1-8",
+          "bookCode": "ROM",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 299,
+      "references": [
+        {
+          "label": "Romani 12.9-21",
+          "bookCode": "ROM",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 300,
+      "references": [
+        {
+          "label": "Romani 13.1-7",
+          "bookCode": "ROM",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 301,
+      "references": [
+        {
+          "label": "Romani 13.8-10",
+          "bookCode": "ROM",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 302,
+      "references": [
+        {
+          "label": "Romani 13.11-14",
+          "bookCode": "ROM",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 303,
+      "references": [
+        {
+          "label": "Romani 12-13",
+          "bookCode": "ROM",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 304,
+      "references": [
+        {
+          "label": "Romani 12",
+          "bookCode": "ROM",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 305,
+      "references": [
+        {
+          "label": "Romani 14.1-12",
+          "bookCode": "ROM",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 306,
+      "references": [
+        {
+          "label": "Romani 14.13-15.13",
+          "bookCode": "ROM",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 307,
+      "references": [
+        {
+          "label": "Romani 15.14-33",
+          "bookCode": "ROM",
+          "chapter": 15
+        }
+      ]
+    },
+    {
+      "day": 308,
+      "references": [
+        {
+          "label": "Romani 16.1-16",
+          "bookCode": "ROM",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 309,
+      "references": [
+        {
+          "label": "Romani 16.17-27",
+          "bookCode": "ROM",
+          "chapter": 16
+        }
+      ]
+    },
+    {
+      "day": 310,
+      "references": [
+        {
+          "label": "Romani 14-16",
+          "bookCode": "ROM",
+          "chapter": 14
+        }
+      ]
+    },
+    {
+      "day": 311,
+      "references": [
+        {
+          "label": "Romani 12-16",
+          "bookCode": "ROM",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 312,
+      "references": [
+        {
+          "label": "1 Timotei 1.1-11",
+          "bookCode": "1TI",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 313,
+      "references": [
+        {
+          "label": "1 Timotei 1.12-20",
+          "bookCode": "1TI",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 314,
+      "references": [
+        {
+          "label": "1 Timotei 2",
+          "bookCode": "1TI",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 315,
+      "references": [
+        {
+          "label": "1 Timotei 3.1-13",
+          "bookCode": "1TI",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 316,
+      "references": [
+        {
+          "label": "1 Timotei 3.14-16",
+          "bookCode": "1TI",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 317,
+      "references": [
+        {
+          "label": "1 Timotei 1-3",
+          "bookCode": "1TI",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 318,
+      "references": [
+        {
+          "label": "1 Timotei 2-3",
+          "bookCode": "1TI",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 319,
+      "references": [
+        {
+          "label": "1 Timotei 4",
+          "bookCode": "1TI",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 320,
+      "references": [
+        {
+          "label": "1 Timotei 5.1-16",
+          "bookCode": "1TI",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 321,
+      "references": [
+        {
+          "label": "1 Timotei 5.17-25",
+          "bookCode": "1TI",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 322,
+      "references": [
+        {
+          "label": "1 Timotei 6.1-10",
+          "bookCode": "1TI",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 323,
+      "references": [
+        {
+          "label": "1 Timotei 6.11-21",
+          "bookCode": "1TI",
+          "chapter": 6
+        }
+      ]
+    },
+    {
+      "day": 324,
+      "references": [
+        {
+          "label": "1 Timotei 4-6",
+          "bookCode": "1TI",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 325,
+      "references": [
+        {
+          "label": "1 Timotei 1-6",
+          "bookCode": "1TI",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 326,
+      "references": [
+        {
+          "label": "Tit 1.1-4",
+          "bookCode": "TIT",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 327,
+      "references": [
+        {
+          "label": "Tit 1.5-16",
+          "bookCode": "TIT",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 328,
+      "references": [
+        {
+          "label": "Tit 2",
+          "bookCode": "TIT",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 329,
+      "references": [
+        {
+          "label": "Tit 3.1-11",
+          "bookCode": "TIT",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 330,
+      "references": [
+        {
+          "label": "Tit 3.12-15",
+          "bookCode": "TIT",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 331,
+      "references": [
+        {
+          "label": "Tit 1-3",
+          "bookCode": "TIT",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 332,
+      "references": [
+        {
+          "label": "Tit 2-3",
+          "bookCode": "TIT",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 333,
+      "references": [
+        {
+          "label": "Evrei 1",
+          "bookCode": "HEB",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 334,
+      "references": [
+        {
+          "label": "Evrei 2.1-4",
+          "bookCode": "HEB",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 335,
+      "references": [
+        {
+          "label": "Evrei 2.5-18",
+          "bookCode": "HEB",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 336,
+      "references": [
+        {
+          "label": "Evrei 3.1-6",
+          "bookCode": "HEB",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 337,
+      "references": [
+        {
+          "label": "Evrei 3.7-4.13",
+          "bookCode": "HEB",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 338,
+      "references": [
+        {
+          "label": "Evrei 1-4.13",
+          "bookCode": "HEB",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 339,
+      "references": [
+        {
+          "label": "Evrei 1-2",
+          "bookCode": "HEB",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 340,
+      "references": [
+        {
+          "label": "Evrei 4.14-5.10",
+          "bookCode": "HEB",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 341,
+      "references": [
+        {
+          "label": "Evrei 5.11-6.20",
+          "bookCode": "HEB",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "day": 342,
+      "references": [
+        {
+          "label": "Evrei 7",
+          "bookCode": "HEB",
+          "chapter": 7
+        }
+      ]
+    },
+    {
+      "day": 343,
+      "references": [
+        {
+          "label": "Evrei 8",
+          "bookCode": "HEB",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 344,
+      "references": [
+        {
+          "label": "Evrei 9",
+          "bookCode": "HEB",
+          "chapter": 9
+        }
+      ]
+    },
+    {
+      "day": 345,
+      "references": [
+        {
+          "label": "Evrei 4.14-9.28",
+          "bookCode": "HEB",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 346,
+      "references": [
+        {
+          "label": "Evrei 8-9",
+          "bookCode": "HEB",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 347,
+      "references": [
+        {
+          "label": "Evrei 10.1-18",
+          "bookCode": "HEB",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 348,
+      "references": [
+        {
+          "label": "Evrei 10.19-39",
+          "bookCode": "HEB",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 349,
+      "references": [
+        {
+          "label": "Evrei 11.1-12.3",
+          "bookCode": "HEB",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 350,
+      "references": [
+        {
+          "label": "Evrei 12.4-29",
+          "bookCode": "HEB",
+          "chapter": 12
+        }
+      ]
+    },
+    {
+      "day": 351,
+      "references": [
+        {
+          "label": "Evrei 13",
+          "bookCode": "HEB",
+          "chapter": 13
+        }
+      ]
+    },
+    {
+      "day": 352,
+      "references": [
+        {
+          "label": "Evrei 10-13",
+          "bookCode": "HEB",
+          "chapter": 10
+        }
+      ]
+    },
+    {
+      "day": 353,
+      "references": [
+        {
+          "label": "Evrei 11-12",
+          "bookCode": "HEB",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 354,
+      "references": [
+        {
+          "label": "2 Timotei 1",
+          "bookCode": "2TI",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 355,
+      "references": [
+        {
+          "label": "2 Timotei 2.1-13",
+          "bookCode": "2TI",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 356,
+      "references": [
+        {
+          "label": "2 Timotei 2.14-26",
+          "bookCode": "2TI",
+          "chapter": 2
+        }
+      ]
+    },
+    {
+      "day": 357,
+      "references": [
+        {
+          "label": "2 Timotei 3.1-4.5",
+          "bookCode": "2TI",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 358,
+      "references": [
+        {
+          "label": "2 Timotei 4.6-22",
+          "bookCode": "2TI",
+          "chapter": 4
+        }
+      ]
+    },
+    {
+      "day": 359,
+      "references": [
+        {
+          "label": "2 Timotei 1-4",
+          "bookCode": "2TI",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 360,
+      "references": [
+        {
+          "label": "2 Timotei 3-4",
+          "bookCode": "2TI",
+          "chapter": 3
+        }
+      ]
+    },
+    {
+      "day": 361,
+      "references": [
+        {
+          "label": "Apocalipsa 1-3",
+          "bookCode": "REV",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 362,
+      "references": [
+        {
+          "label": "Romani 8",
+          "bookCode": "ROM",
+          "chapter": 8
+        }
+      ]
+    },
+    {
+      "day": 363,
+      "references": [
+        {
+          "label": "Efeseni 1-3",
+          "bookCode": "EPH",
+          "chapter": 1
+        }
+      ]
+    },
+    {
+      "day": 364,
+      "references": [
+        {
+          "label": "Evrei 11-12",
+          "bookCode": "HEB",
+          "chapter": 11
+        }
+      ]
+    },
+    {
+      "day": 365,
+      "references": [
+        {
+          "label": "Apocalipsa 21-22",
+          "bookCode": "REV",
+          "chapter": 21
+        }
+      ]
+    }
+  ]
+}

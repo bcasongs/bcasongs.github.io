@@ -7,6 +7,18 @@
       data-testid="song-list-toolbar"
     >
       <v-container class="pa-0 fill-height d-flex align-center px-3">
+        <v-btn
+          icon="menu"
+          variant="tonal"
+          color="surface-variant"
+          density="comfortable"
+          rounded="lg"
+          class="mr-2"
+          aria-label="Deschide meniul"
+          data-testid="nav-drawer-toggle-btn"
+          @click="toggleDrawer"
+        ></v-btn>
+
         <v-text-field
           v-model="localSearch"
           placeholder="Search songs..."
@@ -173,9 +185,11 @@ import { usePlaylist } from '../composables/usePlaylist';
 import { useSongActions } from '../composables/useSongActions';
 import { useSongs } from '../composables/useSongs';
 import { useScrollPosition, type ScrollTarget } from '../composables/useScrollPosition';
+import { useNavigationDrawer } from '../composables/useNavigationDrawer';
 import SongCard from '../components/SongCard.vue';
 import AppBarActions from '../components/AppBarActions.vue';
 
+const { toggleDrawer } = useNavigationDrawer();
 const { isAuthenticated } = useAuth();
 const { songs, search, selectedTag, availableTags, totalSongsCount, loading } = useSongs();
 const { isInPlaylist } = usePlaylist();

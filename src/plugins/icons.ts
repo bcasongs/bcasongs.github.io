@@ -4,6 +4,7 @@ import {
   ALargeSmall,
   ArrowDown,
   ArrowUp,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -16,6 +17,7 @@ import {
   CircleCheck,
   CircleDot,
   CircleUserRound,
+  ExternalLink,
   GripVertical,
   Info,
   ListEnd,
@@ -66,6 +68,8 @@ export const ICON_MAP: Record<string, Component> = {
   arrow_drop_down: ChevronDown,
   light_mode: Sun,
   dark_mode: Moon,
+  book_open: BookOpen,
+  external_link: ExternalLink,
 
   // Additional Vuetify alias targets
   chevron_down: ChevronDown,
