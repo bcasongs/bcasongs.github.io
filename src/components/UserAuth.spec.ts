@@ -125,6 +125,24 @@ describe('UserAuth.vue', () => {
     expect(wrapper.emitted('action-complete')).toBeUndefined();
   });
 
+  it('shows error snackbar reactively when loginError is set after an OAuth redirect', async () => {
+    const loginError = ref('Sesiunea de autentificare a expirat.');
+    (useAuth as Mock).mockReturnValue({
+      user: ref(null),
+      isAuthenticated: computed(() => false),
+      isAuthenticating: ref(false),
+      initializeAuth: vi.fn(),
+      signInWithGoogle: mockSignInWithGoogle,
+      logout: mockLogout,
+      loginError
+    });
+
+    mountWithLayout(UserAuth);
+    await flushPromises();
+
+    expect(getSnackbarText()).toContain('Sesiunea de autentificare a expirat.');
+  });
+
   it('calls logout and emits action-complete when logout button is clicked', async () => {
     setupAuthenticated();
 

@@ -24,7 +24,24 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/roboto/900.css';
 
+import { useAuth } from './composables/useAuth'
+
+const { initializeAuth, authReady, consumeOAuthReturnPath } = useAuth()
+initializeAuth()
+
 createApp(App)
   .use(vuetify)
   .use(router)
   .mount('#app')
+
+const oauthReturnPath = consumeOAuthReturnPath()
+if (oauthReturnPath) {
+  Promise.all([router.isReady(), authReady]).then(() => {
+    if (
+      router.currentRoute.value.fullPath !== oauthReturnPath ||
+      router.currentRoute.value.hash !== ''
+    ) {
+      router.replace(oauthReturnPath)
+    }
+  })
+}

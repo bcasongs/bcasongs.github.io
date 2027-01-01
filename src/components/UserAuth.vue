@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useAuth } from '../composables/useAuth';
 
 const emit = defineEmits<{
@@ -65,6 +65,17 @@ const emit = defineEmits<{
 const { user, initializeAuth, signInWithGoogle, logout, loginError } = useAuth();
 const snackbar = ref(false);
 const errorMsg = ref('');
+
+watch(
+  loginError,
+  (newError) => {
+    if (newError) {
+      errorMsg.value = newError;
+      snackbar.value = true;
+    }
+  },
+  { immediate: true }
+);
 
 onMounted(() => {
   initializeAuth();

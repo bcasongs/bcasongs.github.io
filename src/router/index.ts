@@ -31,6 +31,9 @@ const routes: RouteRecordRaw[] = [
   }
 ]
 
+// Consume any OAuth callback hash before Vue Router snapshots window.location
+useAuth().initializeAuth()
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,

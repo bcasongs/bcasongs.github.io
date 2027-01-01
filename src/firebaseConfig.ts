@@ -66,5 +66,6 @@ if (emulatorHost) {
 }
 
 const auth = getAuth(app);
+const googleClientId = getEnv('VITE_GOOGLE_CLIENT_ID')?.trim() || undefined;
 
-export { db, app, auth };
+export { db, app, auth, googleClientId };
