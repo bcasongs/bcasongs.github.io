@@ -1,9 +1,6 @@
 <template>
   <div class="reading-day-item px-3 pt-3">
     <v-card
-      :href="singleReferenceUrl || undefined"
-      :target="singleReferenceUrl ? '_blank' : undefined"
-      :rel="singleReferenceUrl ? 'noopener noreferrer' : undefined"
       :color="cardColor"
       variant="flat"
       :ripple="false"
@@ -31,39 +28,44 @@
 
         <v-divider vertical class="mx-3 my-1 align-self-stretch"></v-divider>
 
-        <div class="flex-grow-1 min-width-0 d-flex flex-column justify-center ga-1">
-          <template v-if="isSingleReference && singleReference">
-            <div
-              class="text-subtitle-1 font-weight-medium reading-day-reference-text"
-              data-testid="reading-day-reference"
-            >
-              {{ singleReference.label }}
-            </div>
-          </template>
-
-          <div
-            v-else-if="day.references.length > 1"
-            class="d-flex flex-wrap ga-2"
+        <div class="flex-grow-1 min-width-0 d-flex flex-column justify-center">
+          <v-list
+            v-if="day.references.length > 0"
+            bg-color="transparent"
+            density="compact"
+            class="pa-0 reading-day-ref-list"
             data-testid="reading-day-references-list"
           >
-            <v-chip
+            <v-list-item
               v-for="(refItem, index) in day.references"
               :key="`${day.date}-${index}`"
               :href="refItem.bibleUrl || undefined"
               :target="refItem.bibleUrl ? '_blank' : undefined"
               :rel="refItem.bibleUrl ? 'noopener noreferrer' : undefined"
-              :append-icon="refItem.bibleUrl ? 'external_link' : undefined"
-              :link="Boolean(refItem.bibleUrl)"
-              size="small"
-              color="primary"
-              variant="tonal"
-              rounded="lg"
-              class="font-weight-medium"
+              rounded="md"
+              density="compact"
+              :min-height="28"
+              class="reading-day-ref-item px-2 py-1"
               :data-testid="`reading-day-reference-link-${index}`"
             >
-              {{ refItem.label }}
-            </v-chip>
-          </div>
+              <div class="d-flex align-center ga-2 min-width-0">
+                <span
+                  class="text-subtitle-1 font-weight-medium text-truncate reading-day-reference-text"
+                  :data-testid="`reading-day-reference-label-${index}`"
+                >
+                  {{ refItem.label }}
+                </span>
+                <v-icon
+                  v-if="refItem.bibleUrl"
+                  icon="external_link"
+                  size="16"
+                  color="surface-variant"
+                  class="flex-shrink-0 reading-day-link-icon"
+                  :data-testid="`reading-day-link-icon-${index}`"
+                ></v-icon>
+              </div>
+            </v-list-item>
+          </v-list>
 
           <div class="d-flex align-center ga-2">
             <v-chip
@@ -99,15 +101,6 @@
             </span>
           </div>
         </div>
-
-        <v-icon
-          v-if="singleReferenceUrl"
-          icon="external_link"
-          size="small"
-          color="surface-variant"
-          class="ml-2 flex-shrink-0 reading-day-link-icon"
-          data-testid="reading-day-link-icon"
-        ></v-icon>
       </v-card-text>
     </v-card>
   </div>
@@ -120,10 +113,6 @@ import type { ReadingPlanDayView } from '../composables/useReadingPlan';
 const props = defineProps<{
   day: ReadingPlanDayView;
 }>();
-
-const isSingleReference = computed(() => props.day.references.length === 1);
-const singleReference = computed(() => (isSingleReference.value ? props.day.references[0] : null));
-const singleReferenceUrl = computed(() => singleReference.value?.bibleUrl ?? null);
 
 const cardColor = computed(() => {
   if (props.day.isToday) return 'primary-container';
@@ -149,6 +138,10 @@ const cardColor = computed(() => {
 .reading-day-month {
   line-height: 1.1;
   letter-spacing: 0.04em;
+}
+
+.reading-day-ref-list {
+  margin: -4px -8px 0 -8px;
 }
 
 .reading-day-reference-text {
