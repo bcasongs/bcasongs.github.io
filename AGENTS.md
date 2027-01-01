@@ -44,7 +44,7 @@ Run before finishing code changes:
   - Switch themes with Vuetify 3.11's `theme.change(name)` (do not assign `theme.global.name.value`).
   - `surface-variant` is used as the foreground text/icon color on `variant="tonal"` controls — keep it dark in light mode and light in dark mode.
   - Keep `theme-color` aligned across `src/composables/useThemeMode.ts` (`THEME_META_COLORS`), `index.html`, and `vite.config.js`.
-- **Virtual Scroll (`SongList.vue` & `SongCard.vue`)**: `:item-height="104"` is calibrated to the `px-3 pt-3` (12px) wrapper + `.song-card` `height: 92px` with opaque `rgb(var(--v-theme-surface))` background. Do not add vertical margins, `backdrop-filter`, or semi-transparent backgrounds to `.song-card`.
+- **Virtual Scroll (`SongList.vue` & `SongCard.vue`)**: `:item-height="104"` is calibrated to the `px-3 pt-3` (12px) wrapper + `.song-card` `height: 92px` with `rgba(var(--v-theme-surface), 0.75)` background. Do not add vertical margins or `backdrop-filter` to `.song-card` or `.reading-day-card`.
 - **Firestore Cache (`SongsRepository.ts`)**: CRUD mutations (`addSong`, `save`, `deleteSong`) must complete in Firestore first and only then update the in-memory `_songs` cache (keeping sorted order).
 - **PWA Icons**: `scripts/generate-icons.js` strips rounded corners (`rx="0"`) so iOS `apple-touch-icon` and Android maskable icons render full-bleed without corner artifacts.
 
