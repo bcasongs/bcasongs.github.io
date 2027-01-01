@@ -187,6 +187,21 @@ describe('ReadingPlan.vue', () => {
     expect(mockToggleDrawer).toHaveBeenCalledTimes(1);
   });
 
+  it('hides playlist button on reading plan pages even when authenticated', async () => {
+    const { useAuth } = await import('../composables/useAuth');
+    vi.mocked(useAuth).mockReturnValueOnce({
+      isAuthenticated: ref(true),
+      isAuthenticating: ref(false),
+      initializeAuth: vi.fn()
+    } as never);
+
+    vi.setSystemTime(new Date(2027, 0, 1));
+    const wrapper = mountView();
+    await flushPromises();
+
+    expect(wrapper.find('[data-testid="playlist-nav-btn"]').exists()).toBe(false);
+  });
+
   it('displays loading spinner while plans are loading', async () => {
     mockLoading.value = true;
     mockPlans.value = [];

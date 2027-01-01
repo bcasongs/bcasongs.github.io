@@ -26,6 +26,7 @@ import {
   ListStart,
   ListX,
   LoaderCircle,
+  LogOut,
   Menu,
   Moon,
   Music,
@@ -70,6 +71,7 @@ export const ICON_MAP: Record<string, Component> = {
   dark_mode: Moon,
   book_open: BookOpen,
   external_link: ExternalLink,
+  logout: LogOut,
 
   // Additional Vuetify alias targets
   chevron_down: ChevronDown,

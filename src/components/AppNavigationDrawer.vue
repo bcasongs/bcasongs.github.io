@@ -40,6 +40,11 @@
         @click="closeDrawer"
       ></v-list-item>
     </v-list>
+
+    <template #append>
+      <v-divider></v-divider>
+      <UserAuth @action-complete="closeDrawer" />
+    </template>
   </v-navigation-drawer>
 </template>
 
@@ -47,6 +52,7 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useNavigationDrawer } from '../composables/useNavigationDrawer';
+import UserAuth from './UserAuth.vue';
 
 const route = useRoute();
 const { isDrawerOpen, closeDrawer } = useNavigationDrawer();

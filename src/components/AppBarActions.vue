@@ -34,8 +34,6 @@
     >
       <v-icon :icon="isDark ? 'light_mode' : 'dark_mode'"></v-icon>
     </v-btn>
-
-    <UserAuth size="large" :avatar-size="32" class="ml-2" />
   </div>
 </template>
 
@@ -43,7 +41,6 @@
 import { useAuth } from '../composables/useAuth';
 import { usePlaylist } from '../composables/usePlaylist';
 import { useThemeMode } from '../composables/useThemeMode';
-import UserAuth from './UserAuth.vue';
 
 withDefaults(defineProps<{
   showPlaylist?: boolean;

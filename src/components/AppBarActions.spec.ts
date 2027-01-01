@@ -39,14 +39,7 @@ describe('AppBarActions.vue', () => {
   });
 
   const mountComponent = (props?: { showPlaylist?: boolean }) =>
-    mount(AppBarActions, {
-      props,
-      global: {
-        stubs: {
-          UserAuth: true
-        }
-      }
-    });
+    mount(AppBarActions, { props });
 
   it('shows playlist button by default when authenticated and hides when showPlaylist is false', () => {
     const withPlaylist = mountComponent();
@@ -60,6 +53,11 @@ describe('AppBarActions.vue', () => {
     mockIsAuthenticated.value = false;
     const wrapper = mountComponent();
     expect(wrapper.find('[data-testid="playlist-nav-btn"]').exists()).toBe(false);
+  });
+
+  it('does not render UserAuth in the top app bar actions', () => {
+    const wrapper = mountComponent();
+    expect(wrapper.find('[data-testid="user-auth"]').exists()).toBe(false);
   });
 
   it('toggles theme when theme button is clicked', async () => {

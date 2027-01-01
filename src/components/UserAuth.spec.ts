@@ -10,7 +10,6 @@ vi.mock('../composables/useAuth', () => ({
   useAuth: vi.fn()
 }));
 
-// -- Helpers --
 const mockSignInWithGoogle = vi.fn();
 const mockLogout = vi.fn();
 
@@ -50,54 +49,52 @@ const setupAuthenticated = (userOverrides: Record<string, unknown> = {}) => {
 describe('UserAuth.vue', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockSignInWithGoogle.mockResolvedValue(undefined);
+    mockLogout.mockResolvedValue(undefined);
   });
 
-  it('shows login icon when user is not authenticated', async () => {
+  it('shows login list item when user is not authenticated', async () => {
     setupUnauthenticated();
 
     const wrapper = mountWithLayout(UserAuth);
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'VMenu' }).exists()).toBe(false);
-    expect(wrapper.findComponent({ name: 'VIcon' }).props('icon')).toBe('account_circle');
+    const loginBtn = wrapper.find('[data-testid="login-btn"]');
+    expect(loginBtn.exists()).toBe(true);
+    expect(loginBtn.text()).toContain('Autentificare');
+    expect(wrapper.find('[data-testid="user-profile-section"]').exists()).toBe(false);
   });
 
-  it('shows user avatar and menu when user is logged in', async () => {
-    const mockUser = setupAuthenticated();
+  it('shows user profile and logout button when user is logged in', async () => {
+    const mockUser = setupAuthenticated({ displayName: 'John Doe', email: 'john@example.com' });
 
     const wrapper = mountWithLayout(UserAuth);
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'VMenu' }).exists()).toBe(true);
+    expect(wrapper.find('[data-testid="login-btn"]').exists()).toBe(false);
+    const profileItem = wrapper.find('[data-testid="user-profile-item"]');
+    expect(profileItem.exists()).toBe(true);
+    expect(profileItem.text()).toContain('John Doe');
+    expect(profileItem.text()).toContain('john@example.com');
 
     const img = wrapper.findComponent({ name: 'VImg' });
     expect(img.exists()).toBe(true);
     expect(img.props('src')).toBe(mockUser.photoURL);
+
+    expect(wrapper.find('[data-testid="logout-btn"]').exists()).toBe(true);
   });
 
-  it('shows user name inside the menu when opened', async () => {
-    setupAuthenticated({ displayName: 'John Doe' });
-
-    const wrapper = mountWithLayout(UserAuth);
-    await flushPromises();
-
-    await wrapper.find('button').trigger('click');
-    await flushPromises();
-
-    const menuContent = document.querySelector('[data-testid="user-menu-card"]');
-    expect(menuContent?.textContent).toContain('John Doe');
-  });
-
-  it('calls signInWithGoogle when login button is clicked', async () => {
+  it('calls signInWithGoogle and emits action-complete when login item is clicked', async () => {
     setupUnauthenticated();
 
     const wrapper = mountWithLayout(UserAuth);
     await flushPromises();
 
-    await wrapper.find('button').trigger('click');
+    await wrapper.find('[data-testid="login-btn"]').trigger('click');
     await flushPromises();
 
-    expect(mockSignInWithGoogle).toHaveBeenCalled();
+    expect(mockSignInWithGoogle).toHaveBeenCalledTimes(1);
+    expect(wrapper.emitted('action-complete')).toHaveLength(1);
   });
 
   it('shows error snackbar when login fails', async () => {
@@ -120,28 +117,24 @@ describe('UserAuth.vue', () => {
     const wrapper = mountWithLayout(UserAuth);
     await flushPromises();
 
-    await wrapper.find('button').trigger('click');
+    await wrapper.find('[data-testid="login-btn"]').trigger('click');
     await flushPromises();
 
     expect(getSnackbarText()).toContain('Login Failed');
     expect(getSnackbarText()).toContain('Popup closed');
+    expect(wrapper.emitted('action-complete')).toBeUndefined();
   });
 
-  it('calls logout when logout button is clicked', async () => {
+  it('calls logout and emits action-complete when logout button is clicked', async () => {
     setupAuthenticated();
 
     const wrapper = mountWithLayout(UserAuth);
     await flushPromises();
 
-    // Open the user menu
-    await wrapper.find('button').trigger('click');
+    await wrapper.find('[data-testid="logout-btn"]').trigger('click');
     await flushPromises();
 
-    // Click the Logout button in the teleported menu card
-    const logoutBtn = document.querySelector('[data-testid="logout-btn"]') as HTMLElement;
-    logoutBtn.click();
-    await flushPromises();
-
-    expect(mockLogout).toHaveBeenCalled();
+    expect(mockLogout).toHaveBeenCalledTimes(1);
+    expect(wrapper.emitted('action-complete')).toHaveLength(1);
   });
 });

@@ -1,22 +1,38 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { reactive } from 'vue';
+import { reactive, ref, computed } from 'vue';
+import { flushPromises } from '@vue/test-utils';
 import { mountWithLayout } from '../test-utils';
 import AppNavigationDrawer from './AppNavigationDrawer.vue';
 import { useNavigationDrawer } from '../composables/useNavigationDrawer';
 
 const mockRoute = reactive<{ name: string }>({ name: 'Home' });
+const mockSignInWithGoogle = vi.fn();
 
 vi.mock('vue-router', () => ({
   useRoute: () => mockRoute
 }));
 
+vi.mock('../composables/useAuth', () => ({
+  useAuth: vi.fn(() => ({
+    user: ref(null),
+    isAuthenticated: computed(() => false),
+    isAuthenticating: ref(false),
+    initializeAuth: vi.fn(),
+    signInWithGoogle: mockSignInWithGoogle,
+    logout: vi.fn(),
+    loginError: ref('')
+  }))
+}));
+
 describe('AppNavigationDrawer.vue', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
+    mockSignInWithGoogle.mockResolvedValue(undefined);
     mockRoute.name = 'Home';
     useNavigationDrawer().openDrawer();
   });
 
-  it('renders navigation items for Songs and Reading Plan and closes drawer on click', async () => {
+  it('renders navigation items and UserAuth in footer and closes drawer on click', async () => {
     const wrapper = mountWithLayout(AppNavigationDrawer, {
       global: {
         stubs: {
@@ -27,13 +43,21 @@ describe('AppNavigationDrawer.vue', () => {
 
     const songsItem = wrapper.find('[data-testid="nav-item-songs"]');
     const planItem = wrapper.find('[data-testid="nav-item-plan"]');
+    const loginBtn = wrapper.find('[data-testid="login-btn"]');
 
     expect(songsItem.exists()).toBe(true);
     expect(songsItem.text()).toContain('Cântece');
     expect(planItem.exists()).toBe(true);
     expect(planItem.text()).toContain('Plan de citire');
+    expect(loginBtn.exists()).toBe(true);
 
     await planItem.trigger('click');
+    expect(useNavigationDrawer().isDrawerOpen.value).toBe(false);
+
+    useNavigationDrawer().openDrawer();
+    await loginBtn.trigger('click');
+    await flushPromises();
+    expect(mockSignInWithGoogle).toHaveBeenCalledTimes(1);
     expect(useNavigationDrawer().isDrawerOpen.value).toBe(false);
   });
 });

@@ -27,7 +27,8 @@ const APP_ICONS = [
   'menu',
   'book_open',
   'external_link',
-  'calendar'
+  'calendar',
+  'logout'
 ];
 
 describe('Lucide Vuetify Icon Set', () => {

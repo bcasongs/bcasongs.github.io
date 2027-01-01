@@ -74,7 +74,7 @@
 
         <v-spacer></v-spacer>
 
-        <AppBarActions />
+        <AppBarActions :show-playlist="false" />
       </v-container>
     </v-toolbar>
 

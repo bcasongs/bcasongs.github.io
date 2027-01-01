@@ -1,59 +1,50 @@
 <template>
-  <div class="d-flex align-center">
-    <div v-if="user" class="d-flex align-center">
-      <v-menu min-width="200px" rounded>
-        <template #activator="{ props }">
-          <v-btn
-            v-bind="props"
-            variant="tonal"
-            color="surface-variant"
-            rounded="lg"
-            density="comfortable"
-            icon
-          >
-            <v-avatar :size="28">
+  <div data-testid="user-auth">
+    <div v-if="user" data-testid="user-profile-section">
+      <v-list density="compact" class="px-2 pt-2 pb-1">
+        <v-list-item
+          :title="user.displayName || 'Utilizator'"
+          :subtitle="user.email || ''"
+          rounded="lg"
+          data-testid="user-profile-item"
+        >
+          <template #prepend>
+            <v-avatar size="36" color="secondary">
               <v-img v-if="user.photoURL" :src="user.photoURL" alt="Avatar"></v-img>
-              <span v-else class="text-caption font-weight-bold">{{ user.displayName?.charAt(0) || 'U' }}</span>
+              <span v-else class="text-body-2 font-weight-medium">
+                {{ user.displayName?.charAt(0) || 'U' }}
+              </span>
             </v-avatar>
-          </v-btn>
-        </template>
-        <v-card data-testid="user-menu-card">
-          <v-card-text>
-            <div class="mx-auto text-center">
-              <v-avatar color="secondary">
-                <v-img v-if="user.photoURL" :src="user.photoURL" alt="Avatar"></v-img>
-                <span v-else class="text-h6">{{ user.displayName?.charAt(0) || 'U' }}</span>
-              </v-avatar>
-              <h3 class="mt-2 text-caption">{{ user.displayName }}</h3>
-              <p class="text-caption mt-1">
-                {{ user.email }}
-              </p>
-              <v-divider class="my-3"></v-divider>
-              <v-btn rounded variant="text" data-testid="logout-btn" @click="handleSignOut">
-                Logout
-              </v-btn>
-            </div>
-          </v-card-text>
-        </v-card>
-      </v-menu>
+          </template>
+        </v-list-item>
+      </v-list>
+
+      <div class="px-3 pb-3 pt-1">
+        <v-btn
+          block
+          variant="tonal"
+          color="surface-variant"
+          rounded="lg"
+          prepend-icon="logout"
+          class="text-none"
+          data-testid="logout-btn"
+          @click="handleSignOut"
+        >
+          Deconectare
+        </v-btn>
+      </div>
     </div>
 
-    <div v-else>
-      <v-btn
-        icon
-        variant="tonal"
-        color="surface-variant"
-        :size="size"
+    <v-list v-else nav density="comfortable" class="pa-2">
+      <v-list-item
+        prepend-icon="account_circle"
+        title="Autentificare"
         rounded="lg"
-        title="Login with Google"
-        density="comfortable"
-        style="width: 40px; height: 40px; min-width: 40px;"
+        data-testid="login-btn"
         @click="handleLogin"
-      >
-        <v-icon icon="account_circle"></v-icon>
-      </v-btn>
-    </div>
-    
+      ></v-list-item>
+    </v-list>
+
     <v-snackbar v-model="snackbar" :timeout="3000" color="error" data-testid="snackbar">
       {{ errorMsg }}
       <template #actions>
@@ -67,14 +58,13 @@
 import { ref, onMounted } from 'vue';
 import { useAuth } from '../composables/useAuth';
 
+const emit = defineEmits<{
+  'action-complete': [];
+}>();
+
 const { user, initializeAuth, signInWithGoogle, logout, loginError } = useAuth();
 const snackbar = ref(false);
 const errorMsg = ref('');
-
-defineProps<{
-  size?: string;
-  avatarSize?: number;
-}>();
 
 onMounted(() => {
   initializeAuth();
@@ -83,6 +73,7 @@ onMounted(() => {
 const handleLogin = async () => {
   try {
     await signInWithGoogle();
+    emit('action-complete');
   } catch {
     errorMsg.value = loginError.value;
     snackbar.value = true;
@@ -91,8 +82,6 @@ const handleLogin = async () => {
 
 const handleSignOut = async () => {
   await logout();
+  emit('action-complete');
 };
 </script>
-
-<style scoped>
-</style>
