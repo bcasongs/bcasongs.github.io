@@ -45,7 +45,6 @@ describe('ReadingPlanDayCard.vue', () => {
 
     expect(wrapper.find('[data-testid="weekday-label"]').text()).toBe('Luni');
     expect(wrapper.find('[data-testid="today-badge"]').exists()).toBe(false);
-    expect(wrapper.find('[data-testid="sunday-badge"]').exists()).toBe(false);
   });
 
   it('renders stacked clickable Bible.com rows when a day has multiple references', () => {
@@ -80,7 +79,7 @@ describe('ReadingPlanDayCard.vue', () => {
     expect(wrapper.find('[data-testid="reading-day-link-icon-1"]').exists()).toBe(true);
   });
 
-  it('highlights Sunday cards with a Duminică badge', () => {
+  it('highlights Sunday cards while keeping weekday aligned as text', () => {
     const day = makeDay({
       date: '2027-01-03',
       dayNumber: 3,
@@ -94,11 +93,11 @@ describe('ReadingPlanDayCard.vue', () => {
 
     const card = wrapper.find('[data-testid="reading-day-card-2027-01-03"]');
     expect(card.attributes('data-is-sunday')).toBe('true');
-    expect(wrapper.find('[data-testid="sunday-badge"]').text()).toBe('Duminică');
+    expect(wrapper.find('[data-testid="weekday-label"]').text()).toBe('Duminică');
     expect(wrapper.find('[data-testid="today-badge"]').exists()).toBe(false);
   });
 
-  it('highlights Today cards with an Azi badge (including when Today is Sunday)', () => {
+  it('highlights Today cards with a right-side Azi badge alongside aligned weekday text', () => {
     const day = makeDay({
       date: '2027-01-10',
       dayNumber: 10,
@@ -112,8 +111,8 @@ describe('ReadingPlanDayCard.vue', () => {
 
     const card = wrapper.find('[data-testid="reading-day-card-2027-01-10"]');
     expect(card.attributes('data-is-today')).toBe('true');
+    expect(wrapper.find('[data-testid="weekday-label"]').text()).toBe('Duminică');
     expect(wrapper.find('[data-testid="today-badge"]').text()).toBe('Azi');
-    expect(wrapper.find('[data-testid="sunday-badge"]').text()).toBe('Duminică');
   });
 
   it('omits href and external icon when a reference has no bibleUrl', () => {

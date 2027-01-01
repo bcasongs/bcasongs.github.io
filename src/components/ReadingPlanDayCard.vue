@@ -17,7 +17,7 @@
         <div class="reading-day-date d-flex flex-column align-center justify-center flex-shrink-0">
           <span
             class="text-h6 font-weight-bold reading-day-number"
-            :class="day.isToday ? 'text-primary' : 'text-on-surface'"
+            :class="dayNumberColorClass"
           >
             {{ day.dayNumber }}
           </span>
@@ -67,40 +67,26 @@
             </v-list-item>
           </v-list>
 
-          <div class="d-flex align-center ga-2">
-            <v-chip
-              v-if="day.isToday"
-              size="x-small"
-              color="primary"
-              variant="flat"
-              rounded="md"
-              class="font-weight-medium"
-              data-testid="today-badge"
-            >
-              Azi
-            </v-chip>
-
-            <v-chip
-              v-if="day.isSunday"
-              size="x-small"
-              color="tertiary"
-              variant="tonal"
-              rounded="md"
-              class="font-weight-medium"
-              data-testid="sunday-badge"
-            >
-              {{ day.weekdayName }}
-            </v-chip>
-
-            <span
-              v-else
-              class="text-caption text-medium-emphasis reading-day-weekday"
-              data-testid="weekday-label"
-            >
-              {{ day.weekdayName }}
-            </span>
-          </div>
+          <span
+            class="text-caption reading-day-weekday"
+            :class="day.isSunday ? 'text-tertiary font-weight-medium' : 'text-medium-emphasis'"
+            data-testid="weekday-label"
+          >
+            {{ day.weekdayName }}
+          </span>
         </div>
+
+        <v-chip
+          v-if="day.isToday"
+          size="x-small"
+          color="primary"
+          variant="flat"
+          rounded="md"
+          class="ml-3 flex-shrink-0 font-weight-medium"
+          data-testid="today-badge"
+        >
+          Azi
+        </v-chip>
       </v-card-text>
     </v-card>
   </div>
@@ -118,6 +104,12 @@ const cardColor = computed(() => {
   if (props.day.isToday) return 'primary-container';
   if (props.day.isSunday) return 'surface-container-high';
   return 'surface';
+});
+
+const dayNumberColorClass = computed(() => {
+  if (props.day.isToday) return 'text-primary';
+  if (props.day.isSunday) return 'text-tertiary';
+  return 'text-on-surface';
 });
 </script>
 
