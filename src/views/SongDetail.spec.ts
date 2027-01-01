@@ -24,13 +24,6 @@ vi.mock('../composables/usePlaylist', () => ({
   }))
 }));
 
-vi.mock('../composables/useThemeMode', () => ({
-  useThemeMode: vi.fn(() => ({
-    isDark: ref(false),
-    toggleTheme: vi.fn()
-  }))
-}));
-
 vi.mock('../composables/useSongSettings', () => ({
   useSongSettings: vi.fn(() => ({
     fontSizeClass: ref('lyrics-text-1'),

@@ -7,7 +7,7 @@
       :color="cardColor"
       variant="flat"
       :ripple="false"
-      class="reading-day-card rounded-lg"
+      class="reading-day-card rounded-lg d-flex align-center"
       :class="{
         'reading-day-card--sunday': day.isSunday && !day.isToday,
         'reading-day-card--today': day.isToday
@@ -16,7 +16,7 @@
       :data-is-today="day.isToday ? 'true' : 'false'"
       :data-is-sunday="day.isSunday ? 'true' : 'false'"
     >
-      <v-card-text class="py-2 px-3 d-flex align-center fill-height">
+      <v-card-text class="py-2 px-3 d-flex align-center flex-grow-1 min-width-0">
         <div class="reading-day-date d-flex flex-column align-center justify-center flex-shrink-0">
           <span
             class="text-h6 font-weight-bold reading-day-number"
@@ -31,7 +31,7 @@
 
         <v-divider vertical class="mx-3 my-1 align-self-stretch"></v-divider>
 
-        <div class="flex-grow-1 min-width-0">
+        <div class="flex-grow-1 min-width-0 d-flex flex-column justify-center ga-1">
           <template v-if="isSingleReference && singleReference">
             <div
               class="text-subtitle-1 font-weight-medium reading-day-reference-text"
@@ -43,7 +43,7 @@
 
           <div
             v-else-if="day.references.length > 1"
-            class="d-flex flex-wrap ga-2 mb-1"
+            class="d-flex flex-wrap ga-2"
             data-testid="reading-day-references-list"
           >
             <v-chip
@@ -65,7 +65,7 @@
             </v-chip>
           </div>
 
-          <div class="d-flex align-center ga-2 mt-0">
+          <div class="d-flex align-center ga-2">
             <v-chip
               v-if="day.isToday"
               size="x-small"
@@ -92,7 +92,7 @@
 
             <span
               v-else
-              class="text-caption text-medium-emphasis"
+              class="text-caption text-medium-emphasis reading-day-weekday"
               data-testid="weekday-label"
             >
               {{ day.weekdayName }}
@@ -153,6 +153,10 @@ const cardColor = computed(() => {
 
 .reading-day-reference-text {
   line-height: 1.25;
+}
+
+.reading-day-weekday {
+  line-height: 1.2;
 }
 
 .min-width-0 {

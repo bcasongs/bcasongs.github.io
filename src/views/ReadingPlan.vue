@@ -73,8 +73,6 @@
         </div>
 
         <v-spacer></v-spacer>
-
-        <AppBarActions :show-playlist="false" />
       </v-container>
     </v-toolbar>
 
@@ -232,7 +230,6 @@ import {
   useReadingPlan
 } from '../composables/useReadingPlan';
 import { useNavigationDrawer } from '../composables/useNavigationDrawer';
-import AppBarActions from '../components/AppBarActions.vue';
 import ReadingPlanDayCard from '../components/ReadingPlanDayCard.vue';
 
 type VirtualScrollInstance = ComponentPublicInstance & {

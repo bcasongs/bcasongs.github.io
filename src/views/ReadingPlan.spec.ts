@@ -37,20 +37,6 @@ vi.mock('../composables/useAuth', () => ({
   }))
 }));
 
-vi.mock('../composables/usePlaylist', () => ({
-  usePlaylist: vi.fn(() => ({
-    isInPlaylist: vi.fn(() => false),
-    playlistCount: ref(0)
-  }))
-}));
-
-vi.mock('../composables/useThemeMode', () => ({
-  useThemeMode: vi.fn(() => ({
-    isDark: ref(false),
-    toggleTheme: vi.fn()
-  }))
-}));
-
 const mockPlans = ref<ReadingPlanModel[]>([]);
 const mockLoading = ref(false);
 const mockError = ref<string | null>(null);

@@ -14,8 +14,6 @@
       <v-app-bar-title class="text-h7 font-weight-regular text-truncate ml-0 pl-0">
         Playlist
       </v-app-bar-title>
-
-      <AppBarActions :show-playlist="false" />
   </v-app-bar>
 
   <div class="pb-8">
@@ -70,7 +68,6 @@ import { useSongActions } from '../composables/useSongActions';
 import { usePlaylistSongs } from '../composables/usePlaylistSongs';
 import { useAppNavigation } from '../composables/useAppNavigation';
 import SongCard from '../components/SongCard.vue';
-import AppBarActions from '../components/AppBarActions.vue';
 import { VueDraggable } from 'vue-draggable-plus';
 
 const { snackbar, snackbarText, handleTogglePlaylist, handleShare } = useSongActions();

@@ -1,7 +1,9 @@
 <template>
-  <div class="d-flex align-center">
+  <div
+    v-if="showPlaylist && !isAuthenticating && isAuthenticated"
+    class="d-flex align-center"
+  >
     <v-btn
-      v-if="showPlaylist && !isAuthenticating && isAuthenticated"
       icon
       variant="tonal"
       color="surface-variant"
@@ -19,28 +21,12 @@
         <v-icon icon="queue_music"></v-icon>
       </v-badge>
     </v-btn>
-
-    <v-btn
-      icon
-      variant="tonal"
-      color="surface-variant"
-      rounded="lg"
-      class="ml-2"
-      density="comfortable"
-      :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-      :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-      data-testid="theme-toggle-btn"
-      @click="toggleTheme"
-    >
-      <v-icon :icon="isDark ? 'light_mode' : 'dark_mode'"></v-icon>
-    </v-btn>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useAuth } from '../composables/useAuth';
 import { usePlaylist } from '../composables/usePlaylist';
-import { useThemeMode } from '../composables/useThemeMode';
 
 withDefaults(defineProps<{
   showPlaylist?: boolean;
@@ -50,5 +36,4 @@ withDefaults(defineProps<{
 
 const { isAuthenticated, isAuthenticating } = useAuth();
 const { playlistCount } = usePlaylist();
-const { isDark, toggleTheme } = useThemeMode();
 </script>

@@ -7,6 +7,8 @@ import { useNavigationDrawer } from '../composables/useNavigationDrawer';
 
 const mockRoute = reactive<{ name: string }>({ name: 'Home' });
 const mockSignInWithGoogle = vi.fn();
+const mockIsDark = ref(false);
+const mockToggleTheme = vi.fn();
 
 vi.mock('vue-router', () => ({
   useRoute: () => mockRoute
@@ -24,10 +26,18 @@ vi.mock('../composables/useAuth', () => ({
   }))
 }));
 
+vi.mock('../composables/useThemeMode', () => ({
+  useThemeMode: vi.fn(() => ({
+    isDark: mockIsDark,
+    toggleTheme: mockToggleTheme
+  }))
+}));
+
 describe('AppNavigationDrawer.vue', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSignInWithGoogle.mockResolvedValue(undefined);
+    mockIsDark.value = false;
     mockRoute.name = 'Home';
     useNavigationDrawer().openDrawer();
   });
@@ -59,5 +69,33 @@ describe('AppNavigationDrawer.vue', () => {
     await flushPromises();
     expect(mockSignInWithGoogle).toHaveBeenCalledTimes(1);
     expect(useNavigationDrawer().isDrawerOpen.value).toBe(false);
+  });
+
+  it('renders dark mode toggle in footer and toggles theme without closing drawer', async () => {
+    const wrapper = mountWithLayout(AppNavigationDrawer, {
+      global: {
+        stubs: {
+          RouterLink: true
+        }
+      }
+    });
+
+    const themeItem = wrapper.find('[data-testid="theme-toggle-btn"]');
+    const themeSwitch = wrapper.find('[data-testid="theme-toggle-switch"]');
+
+    expect(themeItem.exists()).toBe(true);
+    expect(themeItem.text()).toContain('Mod întunecat');
+    expect(themeSwitch.exists()).toBe(true);
+    expect(themeItem.findComponent({ name: 'VIcon' }).props('icon')).toBe('dark_mode');
+    expect(themeItem.findComponent({ name: 'VSwitch' }).props('modelValue')).toBe(false);
+
+    await themeItem.trigger('click');
+    expect(mockToggleTheme).toHaveBeenCalledTimes(1);
+    expect(useNavigationDrawer().isDrawerOpen.value).toBe(true);
+
+    mockIsDark.value = true;
+    await flushPromises();
+    expect(themeItem.findComponent({ name: 'VIcon' }).props('icon')).toBe('light_mode');
+    expect(themeItem.findComponent({ name: 'VSwitch' }).props('modelValue')).toBe(true);
   });
 });

@@ -43,6 +43,31 @@
 
     <template #append>
       <v-divider></v-divider>
+
+      <v-list nav density="comfortable" class="pa-2">
+        <v-list-item
+          :prepend-icon="isDark ? 'light_mode' : 'dark_mode'"
+          title="Mod întunecat"
+          rounded="lg"
+          :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+          data-testid="theme-toggle-btn"
+          @click="toggleTheme"
+        >
+          <template #append>
+            <v-switch
+              :model-value="isDark"
+              color="primary"
+              density="compact"
+              hide-details
+              readonly
+              tabindex="-1"
+              data-testid="theme-toggle-switch"
+            ></v-switch>
+          </template>
+        </v-list-item>
+      </v-list>
+
+      <v-divider></v-divider>
       <UserAuth @action-complete="closeDrawer" />
     </template>
   </v-navigation-drawer>
@@ -52,10 +77,12 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useNavigationDrawer } from '../composables/useNavigationDrawer';
+import { useThemeMode } from '../composables/useThemeMode';
 import UserAuth from './UserAuth.vue';
 
 const route = useRoute();
 const { isDrawerOpen, closeDrawer } = useNavigationDrawer();
+const { isDark, toggleTheme } = useThemeMode();
 
 const isPlanRoute = computed(() =>
   route.name === 'ReadingPlan' || route.name === 'ReadingPlanYear'
