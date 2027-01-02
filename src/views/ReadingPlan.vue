@@ -24,12 +24,11 @@
             <template #activator="{ props }">
               <v-btn
                 v-bind="props"
-                variant="tonal"
-                color="surface-variant"
+                variant="text"
+                color="on-surface"
                 rounded="lg"
-                density="comfortable"
                 append-icon="arrow_drop_down"
-                class="font-weight-medium"
+                class="text-h6 font-weight-medium text-none px-2"
                 data-testid="plan-year-menu-btn"
               >
                 {{ activePlan.year }}
@@ -51,12 +50,14 @@
             </v-list>
           </v-menu>
 
+          <v-spacer></v-spacer>
+
           <v-btn
             v-if="hasCurrentYearPlan"
             variant="tonal"
             color="primary"
             rounded="lg"
-            density="comfortable"
+            prepend-icon="calendar"
             class="ml-2 text-none font-weight-medium"
             data-testid="plan-today-btn"
             @click="handleGoToToday"
@@ -65,15 +66,16 @@
           </v-btn>
         </template>
 
-        <div
-          v-else
-          class="text-h6 font-weight-regular text-truncate"
-          data-testid="plan-list-toolbar-title"
-        >
-          Plan de citire
-        </div>
+        <template v-else>
+          <div
+            class="text-h6 font-weight-regular text-truncate"
+            data-testid="plan-list-toolbar-title"
+          >
+            Plan de citire
+          </div>
 
-        <v-spacer></v-spacer>
+          <v-spacer></v-spacer>
+        </template>
       </v-container>
     </v-toolbar>
 
