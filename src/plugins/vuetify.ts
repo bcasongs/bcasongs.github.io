@@ -116,7 +116,7 @@ export default createVuetify({
   defaults: {
     global: {
       style: {
-        fontFamily: 'Roboto, sans-serif'
+        fontFamily: "'Plus Jakarta Sans', sans-serif"
       }
     }
   },

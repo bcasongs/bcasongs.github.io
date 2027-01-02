@@ -142,7 +142,7 @@
         class="song-hero-header song-hero-box text-center mb-4"
         :style="heroBoxStyle"
       >
-        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-regular">
+        <h1 data-testid="song-hero-title" class="song-hero-title font-weight-semibold">
           {{ song.title }}
         </h1>
       </header>
@@ -439,10 +439,10 @@ onUnmounted(() => {
 }
 
 .song-hero-title {
-  font-size: clamp(1.1rem, 3.8vw, 1.3rem);
-  line-height: 1.35;
-  letter-spacing: 0.005em;
-  color: rgba(var(--v-theme-on-surface), 0.86);
+  font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: rgba(var(--v-theme-on-surface), 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {

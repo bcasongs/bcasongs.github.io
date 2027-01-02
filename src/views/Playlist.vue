@@ -11,7 +11,7 @@
       >
       </v-btn>
 
-      <v-app-bar-title class="text-h7 font-weight-regular text-truncate ml-0 pl-0">
+      <v-app-bar-title class="text-h6 font-weight-medium text-truncate ml-0 pl-0">
         Playlist
       </v-app-bar-title>
   </v-app-bar>

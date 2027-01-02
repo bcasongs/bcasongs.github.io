@@ -12,6 +12,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'data/songs.json'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff2}']
+      },
       manifest: {
         id: '/',
         name: 'BCA Songs',

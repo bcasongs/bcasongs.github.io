@@ -1,8 +1,8 @@
 /* Reset default styles that interfere with Vuetify */
 :root {
   /* Override Vuetify CSS variables */
-  --v-font-family: 'Roboto', sans-serif !important;
-  font-family: 'Roboto', sans-serif !important;
+  --v-font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
 /* Remove the default body centering and padding from Vite template */
@@ -10,11 +10,11 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: 'Roboto', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
 .v-application {
-  font-family: 'Roboto', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
   background: linear-gradient(
     62deg,
     #ffebc6 0%,
@@ -25,14 +25,14 @@ body {
   ) !important;
 
   [class*='text-'] {
-    font-family: 'Roboto', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
   }
 
   .v-card-title,
   .v-card-subtitle,
   .v-list-item-title,
   .v-list-item-subtitle {
-    font-family: 'Roboto', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
   }
 }
 

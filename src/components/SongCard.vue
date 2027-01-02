@@ -7,8 +7,8 @@
       :ripple="false"
       class="song-card rounded-lg"
     >
-      <v-card-text class="py-3 px-3">
-        <div class="font-weight-regular text-h6 text-truncate mb-1">
+      <v-card-text class="py-3 px-3 d-flex flex-column justify-center fill-height">
+        <div class="text-subtitle-1 font-weight-medium text-truncate mb-1">
           {{ song.title }}
         </div>
 

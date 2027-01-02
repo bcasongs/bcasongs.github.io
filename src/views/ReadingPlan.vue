@@ -68,7 +68,7 @@
 
         <template v-else>
           <div
-            class="text-h6 font-weight-regular text-truncate"
+            class="text-h6 font-weight-medium text-truncate"
             data-testid="plan-list-toolbar-title"
           >
             Plan de citire
