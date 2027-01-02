@@ -44,11 +44,15 @@ export function getSavedThemeName(): ThemeName {
 }
 
 export function applyThemeMetaColor(themeName: ThemeName): void {
-  if (typeof document === 'undefined') return;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute('content', THEME_META_COLORS[themeName]);
-  }
+  if (typeof document === 'undefined' || !document.head) return;
+  const existing = document.querySelectorAll('meta[name="theme-color"]');
+  if (existing.length === 0) return;
+
+  existing.forEach((node) => node.remove());
+  const next = document.createElement('meta');
+  next.setAttribute('name', 'theme-color');
+  next.setAttribute('content', THEME_META_COLORS[themeName]);
+  document.head.appendChild(next);
 }
 
 export function applyThemeCssVars(themeName: ThemeName): void {
@@ -57,6 +61,13 @@ export function applyThemeCssVars(themeName: ThemeName): void {
   const vars = THEME_CSS_VARS[themeName];
   for (const [key, value] of Object.entries(vars)) {
     rootStyle.setProperty(key, value);
+  }
+
+  const color = THEME_META_COLORS[themeName];
+  rootStyle.colorScheme = isDarkThemeName(themeName) ? 'dark' : 'light';
+  rootStyle.backgroundColor = color;
+  if (document.body) {
+    document.body.style.backgroundColor = color;
   }
 }
 

@@ -89,6 +89,7 @@ describe('useThemeMode', () => {
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
       THEME_META_COLORS.bcasongsOceanDark
     );
+    expect(document.documentElement.style.colorScheme).toBe('dark');
     expect(document.documentElement.style.getPropertyValue('--app-bg-gradient')).toBe(
       THEME_CSS_VARS.bcasongsOceanDark['--app-bg-gradient']
     );
@@ -101,6 +102,7 @@ describe('useThemeMode', () => {
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
       THEME_META_COLORS.bcasongsOcean
     );
+    expect(document.documentElement.style.colorScheme).toBe('light');
   });
 
   it('switches palette while keeping dark/light mode and persisting to localStorage', () => {
@@ -109,12 +111,15 @@ describe('useThemeMode', () => {
     expect(api.isDark.value).toBe(true);
     expect(api.activePalette.value).toBe('sunset');
 
+    const initialMetaNode = document.querySelector('meta[name="theme-color"]');
     api.setPalette('lavender');
 
+    const updatedMetaNode = document.querySelector('meta[name="theme-color"]');
+    expect(updatedMetaNode).not.toBe(initialMetaNode);
     expect(api.isDark.value).toBe(true);
     expect(api.activePalette.value).toBe('lavender');
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('bcasongsLavenderDark');
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe(
+    expect(updatedMetaNode?.getAttribute('content')).toBe(
       THEME_META_COLORS.bcasongsLavenderDark
     );
   });
@@ -124,6 +129,7 @@ describe('useThemeMode', () => {
     expect(() => applyThemeMetaColor(DARK_THEME)).not.toThrow();
 
     applyThemeCssVars('bcasongsAmber');
+    expect(document.documentElement.style.colorScheme).toBe('light');
     expect(document.documentElement.style.getPropertyValue('--app-bg-gradient')).toBe(
       THEME_CSS_VARS.bcasongsAmber['--app-bg-gradient']
     );
