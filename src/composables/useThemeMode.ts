@@ -1,21 +1,40 @@
 import { computed } from 'vue';
 import { useTheme } from 'vuetify';
+import {
+  LIGHT_THEME,
+  DARK_THEME,
+  THEME_PALETTES,
+  THEME_META_COLORS,
+  THEME_CSS_VARS,
+  isValidThemeName,
+  isDarkThemeName,
+  getPaletteIdFromThemeName,
+  resolveThemeName,
+  type ThemeName,
+  type ThemePaletteId,
+  type ThemePaletteConfig
+} from '../themes/palettes';
 
 export const THEME_STORAGE_KEY = 'bcasongs_theme';
-export const LIGHT_THEME = 'bcasongs';
-export const DARK_THEME = 'bcasongsDark';
 
-export type ThemeName = typeof LIGHT_THEME | typeof DARK_THEME;
-
-export const THEME_META_COLORS: Record<ThemeName, string> = {
-  [LIGHT_THEME]: '#FAE4EE',
-  [DARK_THEME]: '#291C26'
+export {
+  LIGHT_THEME,
+  DARK_THEME,
+  THEME_PALETTES,
+  THEME_META_COLORS,
+  THEME_CSS_VARS,
+  isValidThemeName,
+  isDarkThemeName,
+  getPaletteIdFromThemeName,
+  resolveThemeName
 };
+
+export type { ThemeName, ThemePaletteId, ThemePaletteConfig };
 
 export function getSavedThemeName(): ThemeName {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === DARK_THEME || saved === LIGHT_THEME) {
+    if (isValidThemeName(saved)) {
       return saved;
     }
   } catch {
@@ -32,10 +51,33 @@ export function applyThemeMetaColor(themeName: ThemeName): void {
   }
 }
 
+export function applyThemeCssVars(themeName: ThemeName): void {
+  if (typeof document === 'undefined') return;
+  const rootStyle = document.documentElement.style;
+  const vars = THEME_CSS_VARS[themeName];
+  for (const [key, value] of Object.entries(vars)) {
+    rootStyle.setProperty(key, value);
+  }
+}
+
+export function applyThemeEffects(themeName: ThemeName): void {
+  applyThemeMetaColor(themeName);
+  applyThemeCssVars(themeName);
+}
+
 export function useThemeMode() {
   const theme = useTheme();
 
-  const isDark = computed(() => theme.global.name.value === DARK_THEME);
+  const currentThemeName = computed<ThemeName>(() => {
+    const raw = theme.global.name.value;
+    return isValidThemeName(raw) ? raw : LIGHT_THEME;
+  });
+
+  const isDark = computed(() => isDarkThemeName(currentThemeName.value));
+
+  const activePalette = computed<ThemePaletteId>(() =>
+    getPaletteIdFromThemeName(currentThemeName.value)
+  );
 
   const setTheme = (themeName: ThemeName): void => {
     theme.change(themeName);
@@ -44,16 +86,23 @@ export function useThemeMode() {
     } catch {
       // Ignore storage write errors
     }
-    applyThemeMetaColor(themeName);
+    applyThemeEffects(themeName);
+  };
+
+  const setPalette = (paletteId: ThemePaletteId): void => {
+    setTheme(resolveThemeName(paletteId, isDark.value));
   };
 
   const toggleTheme = (): void => {
-    setTheme(isDark.value ? LIGHT_THEME : DARK_THEME);
+    setTheme(resolveThemeName(activePalette.value, !isDark.value));
   };
 
   return {
     isDark,
+    activePalette,
+    palettes: THEME_PALETTES,
     setTheme,
+    setPalette,
     toggleTheme
   };
 }

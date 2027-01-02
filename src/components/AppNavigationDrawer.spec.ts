@@ -4,11 +4,14 @@ import { flushPromises } from '@vue/test-utils';
 import { mountWithLayout } from '../test-utils';
 import AppNavigationDrawer from './AppNavigationDrawer.vue';
 import { useNavigationDrawer } from '../composables/useNavigationDrawer';
+import { THEME_PALETTES, type ThemePaletteId } from '../themes/palettes';
 
 const mockRoute = reactive<{ name: string }>({ name: 'Home' });
 const mockSignInWithGoogle = vi.fn();
 const mockIsDark = ref(false);
+const mockActivePalette = ref<ThemePaletteId>('sunset');
 const mockToggleTheme = vi.fn();
+const mockSetPalette = vi.fn();
 
 vi.mock('vue-router', () => ({
   useRoute: () => mockRoute
@@ -29,6 +32,9 @@ vi.mock('../composables/useAuth', () => ({
 vi.mock('../composables/useThemeMode', () => ({
   useThemeMode: vi.fn(() => ({
     isDark: mockIsDark,
+    activePalette: mockActivePalette,
+    palettes: THEME_PALETTES,
+    setPalette: mockSetPalette,
     toggleTheme: mockToggleTheme
   }))
 }));
@@ -38,6 +44,7 @@ describe('AppNavigationDrawer.vue', () => {
     vi.clearAllMocks();
     mockSignInWithGoogle.mockResolvedValue(undefined);
     mockIsDark.value = false;
+    mockActivePalette.value = 'sunset';
     mockRoute.name = 'Home';
     useNavigationDrawer().openDrawer();
   });
@@ -100,5 +107,35 @@ describe('AppNavigationDrawer.vue', () => {
     await flushPromises();
     expect(themeItem.findComponent({ name: 'VIcon' }).props('icon')).toBe('light_mode');
     expect(themeItem.findComponent({ name: 'VSwitch' }).props('modelValue')).toBe(true);
+  });
+
+  it('renders all 5 theme palette swatches above dark mode toggle and selects palette without closing drawer', async () => {
+    const wrapper = mountWithLayout(AppNavigationDrawer, {
+      global: {
+        stubs: {
+          RouterLink: true
+        }
+      }
+    });
+
+    expect(wrapper.find('[data-testid="theme-palette-picker"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="active-theme-label"]').text()).toContain('Apus');
+
+    for (const palette of THEME_PALETTES) {
+      expect(wrapper.find(`[data-testid="theme-swatch-${palette.id}"]`).exists()).toBe(true);
+    }
+
+    expect(wrapper.find('[data-testid="theme-swatch-check-sunset"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="theme-swatch-check-ocean"]').exists()).toBe(false);
+
+    await wrapper.find('[data-testid="theme-swatch-ocean"]').trigger('click');
+    expect(mockSetPalette).toHaveBeenCalledWith('ocean');
+    expect(useNavigationDrawer().isDrawerOpen.value).toBe(true);
+
+    mockActivePalette.value = 'ocean';
+    await flushPromises();
+    expect(wrapper.find('[data-testid="active-theme-label"]').text()).toContain('Ocean');
+    expect(wrapper.find('[data-testid="theme-swatch-check-ocean"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="theme-swatch-check-sunset"]').exists()).toBe(false);
   });
 });
