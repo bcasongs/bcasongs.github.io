@@ -20,7 +20,7 @@ import { VUETIFY_THEMES } from '../themes/palettes';
 describe('useThemeMode', () => {
   beforeEach(() => {
     localStorage.clear();
-    document.head.innerHTML = '<meta name="theme-color" content="#FAE4EE" />';
+    document.head.innerHTML = '<meta name="theme-color" content="#F6F4F7" />';
     document.documentElement.removeAttribute('style');
   });
 

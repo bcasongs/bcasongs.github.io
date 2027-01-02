@@ -43,7 +43,7 @@ Run before finishing code changes:
 - **Themes (`bcasongs` / `bcasongsDark`)**:
   - Switch themes with Vuetify 3.11's `theme.change(name)` (do not assign `theme.global.name.value`).
   - `surface-variant` is used as the foreground text/icon color on `variant="tonal"` controls — keep it dark in light mode and light in dark mode.
-  - Keep default `theme-color` aligned across `src/themes/palettes.ts` (`THEME_META_COLORS`) and `index.html`; intentionally omit static `theme_color` from `vite.config.js` manifest so Firefox Android PWA does not lock the status bar to a single color across user-selected themes.
+  - Keep default `theme-color` aligned across `src/themes/palettes.ts` (`THEME_META_COLORS`), `index.html`, and `vite.config.js` (Firefox Android requires `theme_color` in `manifest.webmanifest` to allow PWA installation).
 - **Virtual Scroll (`SongList.vue` & `SongCard.vue`)**: `:item-height="104"` is calibrated to the `px-3 pt-3` (12px) wrapper + `.song-card` `height: 92px` with `rgba(var(--v-theme-surface), 0.75)` background. Do not add vertical margins or `backdrop-filter` to `.song-card` or `.reading-day-card`.
 - **Firestore Cache (`SongsRepository.ts`)**: CRUD mutations (`addSong`, `save`, `deleteSong`) must complete in Firestore first and only then update the in-memory `_songs` cache (keeping sorted order).
 - **PWA Icons**: `scripts/generate-icons.js` strips rounded corners (`rx="0"`) so iOS `apple-touch-icon` and Android maskable icons render full-bleed without corner artifacts.

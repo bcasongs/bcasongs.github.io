@@ -18,11 +18,10 @@ body {
   background: var(
     --app-bg-gradient,
     linear-gradient(
-      62deg,
-      #ffebc6 0%,
-      #ffdfca 24%,
-      #ffc5d1 52%,
-      #f3c2db 76%,
+      170deg,
+      #f6f4f7 0%,
+      #ffebc6 32%,
+      #ffc5d1 68%,
       #e7bfe5 100%
     )
   ) !important;
