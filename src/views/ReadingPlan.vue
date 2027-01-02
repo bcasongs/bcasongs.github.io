@@ -36,7 +36,7 @@
               </v-btn>
             </template>
 
-            <v-list density="comfortable" rounded="lg" data-testid="plan-year-menu-list">
+            <v-list nav density="comfortable" rounded="lg" data-testid="plan-year-menu-list">
               <v-list-item
                 v-for="plan in plans"
                 :key="plan.id"
@@ -45,6 +45,7 @@
                 :title="String(plan.year)"
                 :subtitle="plan.title"
                 color="primary"
+                rounded="lg"
                 :data-testid="`plan-year-option-${plan.year}`"
               ></v-list-item>
             </v-list>

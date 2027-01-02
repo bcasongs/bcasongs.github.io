@@ -85,7 +85,7 @@ body {
   z-index: 1;
 }
 
-.song-card {
+.v-card.song-card {
   height: 92px;
   border: 1px solid rgba(136, 102, 118, 0.2);
   box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05) !important;
@@ -93,7 +93,7 @@ body {
   transition: border-color 0.15s ease;
 }
 
-.reading-day-card {
+.v-card.reading-day-card {
   min-height: 72px;
   border: 1px solid rgba(136, 102, 118, 0.2) !important;
   box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05) !important;
@@ -101,17 +101,17 @@ body {
   transition: border-color 0.15s ease;
 }
 
-.reading-day-card--sunday {
+.v-card.reading-day-card--sunday {
   background-color: rgba(var(--v-theme-surface-container-high), 0.75) !important;
   border-left: 3.5px solid rgba(var(--v-theme-tertiary), 0.7) !important;
 }
 
-.reading-day-card--today {
+.v-card.reading-day-card--today {
   background-color: rgba(var(--v-theme-primary-container), 0.83) !important;
   border: 2px solid rgb(var(--v-theme-primary)) !important;
 }
 
-.reading-plan-summary-card {
+.v-card.reading-plan-summary-card {
   border: 1px solid rgba(136, 102, 118, 0.2) !important;
   box-shadow: 0 1px 3px rgba(35, 24, 32, 0.05) !important;
   background-color: rgba(var(--v-theme-surface), 0.75) !important;
@@ -119,13 +119,13 @@ body {
 }
 
 @media (hover: hover) {
-  .song-card:hover,
-  .reading-day-card:hover,
-  .reading-plan-summary-card:hover {
+  .v-card.song-card:hover,
+  .v-card.reading-day-card:hover,
+  .v-card.reading-plan-summary-card:hover {
     border-color: rgba(var(--v-theme-primary), 0.35) !important;
   }
 
-  .reading-day-card--today:hover {
+  .v-card.reading-day-card--today:hover {
     border-color: rgb(var(--v-theme-primary)) !important;
   }
 }
@@ -157,32 +157,32 @@ body {
   border-bottom-color: rgba(217, 182, 204, 0.14);
 }
 
-.v-theme--bcasongsDark .song-card,
-.v-theme--bcasongsDark .reading-day-card,
-.v-theme--bcasongsDark .reading-plan-summary-card {
+.v-theme--bcasongsDark .v-card.song-card,
+.v-theme--bcasongsDark .v-card.reading-day-card,
+.v-theme--bcasongsDark .v-card.reading-plan-summary-card {
   border: 1px solid rgba(217, 182, 204, 0.16) !important;
   box-shadow: 0 2px 6px rgba(15, 10, 14, 0.24) !important;
   background-color: rgba(var(--v-theme-surface), 0.75) !important;
 }
 
-.v-theme--bcasongsDark .reading-day-card--sunday {
+.v-theme--bcasongsDark .v-card.reading-day-card--sunday {
   background-color: rgba(var(--v-theme-surface-container-high), 0.75) !important;
   border-left: 3.5px solid rgba(var(--v-theme-tertiary), 0.75) !important;
 }
 
-.v-theme--bcasongsDark .reading-day-card--today {
+.v-theme--bcasongsDark .v-card.reading-day-card--today {
   background-color: rgba(var(--v-theme-primary-container), 0.83) !important;
   border: 2px solid rgb(var(--v-theme-primary)) !important;
 }
 
 @media (hover: hover) {
-  .v-theme--bcasongsDark .song-card:hover,
-  .v-theme--bcasongsDark .reading-day-card:hover,
-  .v-theme--bcasongsDark .reading-plan-summary-card:hover {
+  .v-theme--bcasongsDark .v-card.song-card:hover,
+  .v-theme--bcasongsDark .v-card.reading-day-card:hover,
+  .v-theme--bcasongsDark .v-card.reading-plan-summary-card:hover {
     border-color: rgba(var(--v-theme-primary), 0.45) !important;
   }
 
-  .v-theme--bcasongsDark .reading-day-card--today:hover {
+  .v-theme--bcasongsDark .v-card.reading-day-card--today:hover {
     border-color: rgb(var(--v-theme-primary)) !important;
   }
 }
