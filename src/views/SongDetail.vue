@@ -17,7 +17,7 @@
     >
     </v-btn>
 
-    <div class="bar-crossfade-slot flex-grow-1">
+    <div class="bar-crossfade-slot flex-grow-1 mr-1">
       <div
         data-testid="song-bar-actions"
         class="bar-crossfade-layer d-flex align-center justify-end"
@@ -44,6 +44,7 @@
     <SongMetaBadges
       :original-key="song?.originalKey"
       :book-number="song?.bookNumber"
+      class="ml-1"
     />
 
     <v-spacer></v-spacer>
@@ -52,7 +53,7 @@
       variant="tonal"
       color="surface-variant"
       title="Change Font Size"
-      class="ml-2"
+      class="ml-1 ml-sm-2"
       density="comfortable"
       rounded="lg"
       :ripple="false"
@@ -68,7 +69,7 @@
       variant="tonal"
       color="surface-variant"
       title="Share Song"
-      class="ml-2"
+      class="ml-1 ml-sm-2"
       density="comfortable"
       rounded="lg"
       :ripple="false"
@@ -84,7 +85,7 @@
       variant="tonal"
       color="surface-variant"
       title="Change Key"
-      class="ml-2 font-weight-bold text-none"
+      class="ml-1 ml-sm-2 font-weight-bold text-none"
       density="comfortable"
       rounded="lg"
       :ripple="false"
@@ -102,7 +103,7 @@
       :disabled="isSaving"
       :loading="isSaving"
       title="Edit Mode"
-      class="ml-2"
+      class="ml-1 ml-sm-2"
       density="comfortable"
       rounded="lg"
       :ripple="false"
@@ -115,7 +116,7 @@
       v-if="isAuthenticated"
       variant="tonal"
       :color="songInPlaylist ? 'primary' : 'surface-variant'"
-      class="ml-2"
+      class="ml-1 ml-sm-2"
       title="Toggle Playlist"
       density="comfortable"
       rounded="lg"
