@@ -1,7 +1,7 @@
 <template>
   <div data-testid="user-auth">
     <div v-if="user" data-testid="user-profile-section">
-      <v-list density="compact" class="px-2 pt-2 pb-1">
+      <v-list density="compact" bg-color="transparent" class="px-2 pt-2 pb-1">
         <v-list-item
           :title="user.displayName || 'Utilizator'"
           :subtitle="user.email || ''"
@@ -35,7 +35,7 @@
       </div>
     </div>
 
-    <v-list v-else nav density="comfortable" class="pa-2">
+    <v-list v-else nav density="comfortable" bg-color="transparent" class="pa-2">
       <v-list-item
         prepend-icon="account_circle"
         title="Autentificare"

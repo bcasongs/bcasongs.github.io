@@ -51,10 +51,13 @@ describe('AppNavigationDrawer.vue', () => {
       }
     });
 
+    const logo = wrapper.find('[data-testid="drawer-logo"]');
     const songsItem = wrapper.find('[data-testid="nav-item-songs"]');
     const planItem = wrapper.find('[data-testid="nav-item-plan"]');
     const loginBtn = wrapper.find('[data-testid="login-btn"]');
 
+    expect(logo.exists()).toBe(true);
+    expect(logo.attributes('src')).toContain('icon.svg');
     expect(songsItem.exists()).toBe(true);
     expect(songsItem.text()).toContain('Cântece');
     expect(planItem.exists()).toBe(true);
