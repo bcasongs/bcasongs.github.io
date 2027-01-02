@@ -27,6 +27,9 @@ export const DEFAULT_PALETTE_ID: ThemePaletteId = 'sunset';
  */
 export const LIGHT_STATUS_BAR_COLOR = '#F6F4F7' as const;
 
+const LIGHT_TOP_FADE_GRADIENT =
+  'linear-gradient(180deg, #f6f4f7 0px, rgba(246, 244, 247, 0.68) 44px, rgba(246, 244, 247, 0) 96px)';
+
 export interface ThemeCssVars {
   '--app-bg-gradient': string;
   '--app-bar-glass-bg': string;
@@ -165,7 +168,7 @@ export const THEME_PALETTES: readonly ThemePaletteConfig[] = [
       }
     },
     cssVarsLight: {
-      '--app-bg-gradient': 'linear-gradient(170deg, #f6f4f7 0%, #ffebc6 32%, #ffc5d1 68%, #e7bfe5 100%)',
+      '--app-bg-gradient': `${LIGHT_TOP_FADE_GRADIENT}, linear-gradient(62deg, #ffebc6 0%, #ffdfca 24%, #ffc5d1 52%, #f3c2db 76%, #e7bfe5 100%)`,
       '--app-bar-glass-bg': 'rgba(255, 250, 251, 0.52)',
       '--app-bar-glass-bottom-bg': 'rgba(255, 250, 251, 0.56)',
       '--app-bar-glass-border': 'rgba(136, 102, 118, 0.16)',
@@ -315,7 +318,7 @@ export const THEME_PALETTES: readonly ThemePaletteConfig[] = [
       }
     },
     cssVarsLight: {
-      '--app-bg-gradient': 'linear-gradient(170deg, #f6f4f7 0%, #d8f3dc 32%, #c7e2fb 68%, #d7d8fb 100%)',
+      '--app-bg-gradient': `${LIGHT_TOP_FADE_GRADIENT}, linear-gradient(62deg, #d8f3dc 0%, #cceef4 35%, #c7e2fb 68%, #d7d8fb 100%)`,
       '--app-bar-glass-bg': 'rgba(248, 252, 255, 0.54)',
       '--app-bar-glass-bottom-bg': 'rgba(248, 252, 255, 0.58)',
       '--app-bar-glass-border': 'rgba(40, 75, 99, 0.15)',
@@ -465,7 +468,7 @@ export const THEME_PALETTES: readonly ThemePaletteConfig[] = [
       }
     },
     cssVarsLight: {
-      '--app-bg-gradient': 'linear-gradient(170deg, #f6f4f7 0%, #eef2cf 32%, #dff0d5 64%, #cbe9d8 100%)',
+      '--app-bg-gradient': `${LIGHT_TOP_FADE_GRADIENT}, linear-gradient(62deg, #f3f0c8 0%, #dff0d5 38%, #cbe9d8 72%, #cde4e8 100%)`,
       '--app-bar-glass-bg': 'rgba(250, 253, 249, 0.54)',
       '--app-bar-glass-bottom-bg': 'rgba(250, 253, 249, 0.58)',
       '--app-bar-glass-border': 'rgba(47, 82, 62, 0.15)',
@@ -615,7 +618,7 @@ export const THEME_PALETTES: readonly ThemePaletteConfig[] = [
       }
     },
     cssVarsLight: {
-      '--app-bg-gradient': 'linear-gradient(170deg, #f6f4f7 0%, #d9e4ff 34%, #e0d7fe 66%, #f8d7ec 100%)',
+      '--app-bg-gradient': `${LIGHT_TOP_FADE_GRADIENT}, linear-gradient(62deg, #d9e4ff 0%, #e0d7fe 38%, #ecd4fa 72%, #f8d7ec 100%)`,
       '--app-bar-glass-bg': 'rgba(251, 249, 255, 0.54)',
       '--app-bar-glass-bottom-bg': 'rgba(251, 249, 255, 0.58)',
       '--app-bar-glass-border': 'rgba(74, 58, 107, 0.15)',
@@ -765,7 +768,7 @@ export const THEME_PALETTES: readonly ThemePaletteConfig[] = [
       }
     },
     cssVarsLight: {
-      '--app-bg-gradient': 'linear-gradient(170deg, #f6f4f7 0%, #fff3c4 34%, #fee4b8 66%, #f6ccb8 100%)',
+      '--app-bg-gradient': `${LIGHT_TOP_FADE_GRADIENT}, linear-gradient(62deg, #fff3c4 0%, #fee4b8 38%, #fbd5b5 72%, #f6ccb8 100%)`,
       '--app-bar-glass-bg': 'rgba(255, 252, 246, 0.54)',
       '--app-bar-glass-bottom-bg': 'rgba(255, 252, 246, 0.58)',
       '--app-bar-glass-border': 'rgba(107, 68, 35, 0.16)',
